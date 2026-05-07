@@ -1,6 +1,9 @@
-import { useState, useEffect, useMemo, useRef } from 'react'
-import { useLocation } from 'react-router-dom'
+import { useState, useEffect } from 'react'
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom'
 import './App.css'
+import Auth from './components/Auth'
+import CustomerDashboard from './components/CustomerDashboard'
+import SellerDashboard from './components/SellerDashboard'
 import AdminDashboard from './components/AdminDashboard'
 
 const FALLBACK_PRODUCTS = [
@@ -19,8 +22,142 @@ const FALLBACK_PRODUCTS = [
 ];
 
 function App() {
-  const [lang, setLang] = useState('fa');
-  const [cart, setCart] = useState([]);
+  const [user, setUser] = useState(null)
+  const [loading, setLoading] = useState(true)
+  const [userRole, setUserRole] = useState(null)
+
+  useEffect(() => {
+    // Check if user is already logged in
+    const storedUser = localStorage.getItem('user')
+    if (storedUser) {
+      try {
+        const parsedUser = JSON.parse(storedUser)
+        setUser(parsedUser)
+        setUserRole(parsedUser.role || 'customer')
+      } catch (err) {
+        console.error('Failed to parse stored user:', err)
+        localStorage.removeItem('user')
+        localStorage.removeItem('token')
+      }
+    }
+    setLoading(false)
+  }, [])
+
+  const handleLoginSuccess = (userData) => {
+    setUser(userData)
+    setUserRole(userData.role || 'customer')
+  }
+
+  const handleLogout = () => {
+    localStorage.removeItem('token')
+    localStorage.removeItem('user')
+    localStorage.removeItem('adminToken')
+    setUser(null)
+    setUserRole(null)
+  }
+
+  if (loading) {
+    return <div className="loading">Loading...</div>
+  }
+
+  return (
+    <Router>
+      <Routes>
+        {/* Landing page - show if not logged in */}
+        {!user ? (
+          <>
+            <Route path="/" element={<LandingPage />} />
+            <Route path="/auth" element={
+              <Auth onLoginSuccess={handleLoginSuccess} initialMode="login" />
+            } />
+            <Route path="/register" element={
+              <Auth onLoginSuccess={handleLoginSuccess} initialMode="register" />
+            } />
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </>
+        ) : (
+          <>
+            {/* Customer Dashboard */}
+            {userRole === 'customer' && (
+              <>
+                <Route path="/dashboard" element={
+                  <CustomerDashboard user={user} onLogout={handleLogout} />
+                } />
+                <Route path="/" element={<Navigate to="/dashboard" replace />} />
+              </>
+            )}
+
+            {/* Seller Dashboard */}
+            {(userRole === 'seller' || userRole === 'admin') && (
+              <>
+                <Route path="/seller" element={
+                  <SellerDashboard onLogout={handleLogout} />
+                } />
+                <Route path="/" element={<Navigate to="/seller" replace />} />
+              </>
+            )}
+
+            {/* Old Admin Dashboard - for backward compatibility */}
+            {userRole === 'admin' && (
+              <Route path="/admin" element={
+                <AdminDashboard />
+              } />
+            )}
+
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </>
+        )}
+      </Routes>
+    </Router>
+  )
+}
+
+// Landing Page Component
+function LandingPage() {
+  return (
+    <div className="landing-page">
+      <header className="landing-header">
+        <div className="logo">💎 Badakhshan Lajaward</div>
+        <nav className="landing-nav">
+          <a href="/auth" className="btn btn-login">Login</a>
+          <a href="/register" className="btn btn-register">Register</a>
+        </nav>
+      </header>
+
+      <section className="hero">
+        <div className="hero-content">
+          <h1>Premium Lapis Lazuli Jewelry</h1>
+          <p>Authentic gemstones from Badakhshan, Afghanistan</p>
+          <a href="/auth" className="btn btn-primary">Shop Now</a>
+        </div>
+      </section>
+
+      <section className="features">
+        <div className="feature">
+          <div className="feature-icon">🔐</div>
+          <h3>Secure Shopping</h3>
+          <p>Safe and encrypted transactions</p>
+        </div>
+        <div className="feature">
+          <div className="feature-icon">🎁</div>
+          <h3>Premium Quality</h3>
+          <p>Authentic Badakhshan Lapis</p>
+        </div>
+        <div className="feature">
+          <div className="feature-icon">🚚</div>
+          <h3>Fast Delivery</h3>
+          <p>Quick and reliable shipping</p>
+        </div>
+      </section>
+
+      <footer className="landing-footer">
+        <p>&copy; 2024 Badakhshan Lajaward. All rights reserved.</p>
+      </footer>
+    </div>
+  )
+}
+
+export default App
   const [cartOpen, setCartOpen] = useState(false);
   const [modalOpen, setModalOpen] = useState(false);
   const [modalProduct, setModalProduct] = useState(null);
