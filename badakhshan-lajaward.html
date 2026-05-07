@@ -1,0 +1,1755 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Badakhshan Lajaward | لاجورد بدخشان</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Vazirmatn:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #08121F;
+    --lapis: #1A3A6B;
+    --lapis-mid: #2A5298;
+    --lapis-light: #3D6FC4;
+    --gold: #C8972E;
+    --gold-light: #E8B84B;
+    --gold-pale: #F5D98A;
+    --ivory: #F4EDD8;
+    --ivory-mid: #E8D9B8;
+    --white: #FFFFFF;
+    --text-muted: #8B9AB5;
+    --border: rgba(200,151,46,0.25);
+    --glass: rgba(10,20,35,0.7);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--navy);
+    color: var(--ivory);
+    font-family: 'Vazirmatn', 'Cormorant Garamond', serif;
+    overflow-x: hidden;
+    direction: rtl;
+  }
+  body.en { direction: ltr; font-family: 'Cormorant Garamond', serif; }
+
+  /* ─── SCROLLBAR ─── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--navy); }
+  ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+  /* ─── CURSOR ─── */
+  .cursor {
+    width: 12px; height: 12px;
+    background: var(--gold);
+    border-radius: 50%;
+    position: fixed; pointer-events: none; z-index: 9999;
+    transform: translate(-50%,-50%);
+    transition: transform 0.1s, width 0.3s, height 0.3s, background 0.3s;
+  }
+  .cursor-ring {
+    width: 36px; height: 36px;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    position: fixed; pointer-events: none; z-index: 9998;
+    transform: translate(-50%,-50%);
+    transition: transform 0.25s cubic-bezier(.17,.67,.5,1.4), width 0.3s, height 0.3s;
+    opacity: 0.6;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 1000;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 20px 60px;
+    background: linear-gradient(180deg, rgba(8,18,31,0.95) 0%, transparent 100%);
+    backdrop-filter: blur(10px);
+    transition: all 0.4s;
+    border-bottom: 1px solid transparent;
+  }
+  nav.scrolled {
+    background: rgba(8,18,31,0.97);
+    border-bottom-color: var(--border);
+    padding: 14px 60px;
+  }
+  .nav-logo {
+    display: flex; flex-direction: column; align-items: center;
+    gap: 2px; cursor: pointer;
+  }
+  .nav-logo .logo-en {
+    font-family: 'Cinzel', serif;
+    font-size: 15px; letter-spacing: 4px;
+    color: var(--gold); text-transform: uppercase;
+  }
+  .nav-logo .logo-fa {
+    font-family: 'Vazirmatn', sans-serif;
+    font-size: 12px; letter-spacing: 2px;
+    color: var(--ivory-mid);
+  }
+  .nav-links {
+    display: flex; gap: 40px; list-style: none;
+  }
+  .nav-links li a {
+    font-family: 'Cinzel', serif;
+    font-size: 11px; letter-spacing: 3px;
+    color: var(--ivory-mid); text-decoration: none;
+    text-transform: uppercase; position: relative;
+    transition: color 0.3s;
+  }
+  .nav-links li a::after {
+    content: ''; position: absolute; bottom: -4px; left: 0;
+    width: 0; height: 1px; background: var(--gold);
+    transition: width 0.3s;
+  }
+  .nav-links li a:hover { color: var(--gold); }
+  .nav-links li a:hover::after { width: 100%; }
+  .nav-actions {
+    display: flex; align-items: center; gap: 20px;
+  }
+  .lang-toggle {
+    font-family: 'Cinzel', serif; font-size: 11px;
+    letter-spacing: 2px; color: var(--text-muted);
+    background: none; border: 1px solid var(--border);
+    padding: 5px 14px; cursor: pointer; transition: all 0.3s;
+    color: var(--ivory-mid);
+  }
+  .lang-toggle:hover { border-color: var(--gold); color: var(--gold); }
+  .cart-btn {
+    position: relative; background: none; border: none; cursor: pointer;
+    color: var(--ivory); font-size: 20px; transition: color 0.3s;
+  }
+  .cart-btn:hover { color: var(--gold); }
+  .cart-count {
+    position: absolute; top: -6px; right: -6px;
+    width: 16px; height: 16px; background: var(--gold);
+    border-radius: 50%; font-size: 9px; font-family: 'Cinzel', serif;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--navy); font-weight: 700;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    position: relative; height: 100vh; min-height: 700px;
+    display: flex; align-items: center; overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 30% 40%, rgba(26,58,107,0.5) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 80% at 70% 60%, rgba(10,20,35,0.8) 0%, transparent 70%),
+      linear-gradient(135deg, #08121F 0%, #0D1E35 40%, #08121F 100%);
+  }
+  .hero-orb {
+    position: absolute; border-radius: 50%; filter: blur(80px);
+    animation: float 8s ease-in-out infinite;
+  }
+  .hero-orb-1 {
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(42,82,152,0.4) 0%, transparent 70%);
+    top: 10%; right: 15%;
+    animation-delay: 0s;
+  }
+  .hero-orb-2 {
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(200,151,46,0.15) 0%, transparent 70%);
+    bottom: 20%; left: 20%;
+    animation-delay: -4s;
+  }
+  .hero-orb-3 {
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, rgba(26,58,107,0.6) 0%, transparent 70%);
+    top: 50%; left: 10%;
+    animation-delay: -2s;
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-30px) scale(1.05); }
+  }
+
+  /* Lapis stone animation */
+  .hero-stone {
+    position: absolute; right: 8%; top: 50%;
+    transform: translateY(-50%);
+    width: 380px; height: 380px;
+  }
+  .stone-svg {
+    width: 100%; height: 100%;
+    animation: stonePulse 6s ease-in-out infinite;
+    filter: drop-shadow(0 0 60px rgba(42,82,152,0.5)) drop-shadow(0 0 120px rgba(26,58,107,0.3));
+  }
+  @keyframes stonePulse {
+    0%, 100% { filter: drop-shadow(0 0 60px rgba(42,82,152,0.5)) drop-shadow(0 0 120px rgba(26,58,107,0.3)); transform: rotate(0deg) scale(1); }
+    33% { filter: drop-shadow(0 0 80px rgba(200,151,46,0.3)) drop-shadow(0 0 150px rgba(42,82,152,0.4)); transform: rotate(3deg) scale(1.02); }
+    66% { filter: drop-shadow(0 0 70px rgba(42,82,152,0.6)) drop-shadow(0 0 130px rgba(26,58,107,0.4)); transform: rotate(-2deg) scale(0.99); }
+  }
+  .hero-content {
+    position: relative; z-index: 10;
+    padding: 0 60px; max-width: 55%;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 10px;
+    border: 1px solid var(--border);
+    padding: 8px 20px; margin-bottom: 40px;
+    animation: fadeDown 0.8s ease both;
+  }
+  .hero-badge span {
+    font-family: 'Cinzel', serif; font-size: 10px;
+    letter-spacing: 4px; text-transform: uppercase;
+    color: var(--gold);
+  }
+  .hero-badge .dot {
+    width: 5px; height: 5px;
+    background: var(--gold); border-radius: 50%;
+    animation: blink 2s ease infinite;
+  }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+  .hero-title-en {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(42px, 5vw, 72px);
+    font-weight: 600; line-height: 1.1;
+    letter-spacing: 2px; color: var(--white);
+    animation: fadeUp 1s 0.2s ease both;
+  }
+  .hero-title-fa {
+    font-family: 'Vazirmatn', sans-serif;
+    font-size: clamp(28px, 3.5vw, 52px);
+    font-weight: 300; line-height: 1.6;
+    color: var(--ivory-mid); margin-top: 10px;
+    animation: fadeUp 1s 0.35s ease both;
+  }
+  .hero-divider {
+    width: 80px; height: 1px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+    margin: 30px 0; animation: fadeUp 1s 0.5s ease both;
+  }
+  body.en .hero-divider { background: linear-gradient(90deg, var(--gold), transparent); }
+  .hero-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px; font-style: italic;
+    color: var(--text-muted); line-height: 1.8; max-width: 480px;
+    animation: fadeUp 1s 0.65s ease both;
+  }
+  .hero-sub-fa { font-family: 'Vazirmatn', sans-serif; font-size: 15px; font-style: normal; }
+  .hero-actions {
+    display: flex; gap: 20px; margin-top: 50px;
+    animation: fadeUp 1s 0.8s ease both; flex-wrap: wrap;
+  }
+  .btn-primary {
+    font-family: 'Cinzel', serif; font-size: 11px;
+    letter-spacing: 3px; text-transform: uppercase;
+    padding: 16px 40px; background: var(--gold);
+    color: var(--navy); border: none; cursor: pointer;
+    position: relative; overflow: hidden; transition: all 0.4s;
+    text-decoration: none; display: inline-block;
+  }
+  .btn-primary::before {
+    content: ''; position: absolute; inset: 0;
+    background: var(--gold-light); transform: translateX(-100%);
+    transition: transform 0.4s;
+  }
+  .btn-primary:hover::before { transform: translateX(0); }
+  .btn-primary span { position: relative; z-index: 1; }
+  .btn-primary:hover { box-shadow: 0 0 40px rgba(200,151,46,0.4); }
+  .btn-outline {
+    font-family: 'Cinzel', serif; font-size: 11px;
+    letter-spacing: 3px; text-transform: uppercase;
+    padding: 16px 40px; background: transparent;
+    color: var(--ivory); border: 1px solid rgba(244,237,216,0.3);
+    cursor: pointer; transition: all 0.4s; text-decoration: none;
+    display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+  .hero-scroll {
+    position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 10px;
+    animation: fadeUp 1s 1.2s ease both;
+  }
+  .hero-scroll span {
+    font-family: 'Cinzel', serif; font-size: 9px;
+    letter-spacing: 4px; color: var(--text-muted); text-transform: uppercase;
+  }
+  .scroll-line {
+    width: 1px; height: 50px;
+    background: linear-gradient(180deg, var(--gold), transparent);
+    animation: scrollPulse 2s ease infinite;
+  }
+  @keyframes scrollPulse {
+    0% { transform: scaleY(0); transform-origin: top; }
+    50% { transform: scaleY(1); transform-origin: top; }
+    50.01% { transform: scaleY(1); transform-origin: bottom; }
+    100% { transform: scaleY(0); transform-origin: bottom; }
+  }
+
+  /* ─── MARQUEE ─── */
+  .marquee-section {
+    padding: 20px 0; border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    background: rgba(26,58,107,0.08); overflow: hidden;
+  }
+  .marquee-track {
+    display: flex; animation: marquee 30s linear infinite;
+    width: max-content;
+  }
+  .marquee-item {
+    font-family: 'Cinzel', serif; font-size: 11px;
+    letter-spacing: 5px; text-transform: uppercase;
+    color: var(--text-muted); padding: 0 50px;
+    display: flex; align-items: center; gap: 20px; white-space: nowrap;
+  }
+  .marquee-item .gem { color: var(--gold); font-size: 14px; }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ─── SECTION COMMONS ─── */
+  section { padding: 120px 60px; }
+  .section-label {
+    font-family: 'Cinzel', serif; font-size: 10px;
+    letter-spacing: 6px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 20px;
+    display: flex; align-items: center; gap: 15px;
+  }
+  .section-label::before {
+    content: ''; display: block;
+    width: 40px; height: 1px; background: var(--gold);
+  }
+  body.en .section-label::before { order: -1; }
+  body.rtl .section-label::before { order: 1; }
+  .section-title {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(28px, 3.5vw, 48px);
+    font-weight: 400; color: var(--white);
+    line-height: 1.2; margin-bottom: 20px;
+  }
+  .section-title-fa {
+    font-family: 'Vazirmatn', sans-serif;
+    font-size: clamp(22px, 3vw, 38px);
+    font-weight: 300; color: var(--ivory-mid); margin-bottom: 20px;
+  }
+  .reveal {
+    opacity: 0; transform: translateY(40px);
+    transition: opacity 0.9s ease, transform 0.9s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ─── STORY ─── */
+  .story-section {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: center;
+  }
+  .story-visual {
+    position: relative; height: 500px;
+  }
+  .story-frame {
+    position: absolute; inset: 0;
+    border: 1px solid var(--border);
+    background: linear-gradient(135deg, rgba(26,58,107,0.2) 0%, rgba(8,18,31,0.8) 100%);
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .story-frame::before {
+    content: ''; position: absolute;
+    top: -1px; left: 20%; right: 20%;
+    height: 1px; background: var(--gold);
+  }
+  .story-frame::after {
+    content: ''; position: absolute;
+    bottom: -1px; left: 20%; right: 20%;
+    height: 1px; background: var(--gold);
+  }
+  .story-lapis-art {
+    width: 280px; height: 280px;
+    animation: stonePulse 8s ease-in-out infinite;
+  }
+  .story-accent {
+    position: absolute; bottom: 30px; right: 30px;
+    font-family: 'Cinzel', serif; font-size: 80px;
+    font-weight: 700; opacity: 0.04; color: var(--gold);
+    line-height: 1; user-select: none;
+  }
+  .story-stats {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 20px; margin-top: 50px;
+  }
+  .stat-item {
+    border: 1px solid var(--border); padding: 25px;
+    position: relative; overflow: hidden;
+  }
+  .stat-item::before {
+    content: ''; position: absolute;
+    top: 0; left: 0; width: 3px; height: 100%;
+    background: var(--gold);
+  }
+  .stat-number {
+    font-family: 'Cinzel', serif; font-size: 36px;
+    font-weight: 600; color: var(--gold); display: block;
+  }
+  .stat-label {
+    font-size: 12px; color: var(--text-muted);
+    letter-spacing: 2px; margin-top: 5px; display: block;
+  }
+  .story-text p {
+    font-size: 16px; line-height: 2;
+    color: var(--ivory-mid); margin-bottom: 20px;
+  }
+  .story-text p.fa { font-family: 'Vazirmatn', sans-serif; }
+
+  /* ─── CATEGORIES ─── */
+  .categories-section { background: rgba(26,58,107,0.05); }
+  .categories-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px; margin-top: 60px;
+  }
+  .cat-card {
+    position: relative; height: 320px;
+    overflow: hidden; cursor: pointer;
+    background: linear-gradient(135deg, #0D1E35, #08121F);
+    display: flex; align-items: flex-end;
+    border: 1px solid rgba(26,58,107,0.3);
+    transition: all 0.5s;
+  }
+  .cat-card:first-child { grid-column: span 2; height: 400px; }
+  .cat-card:hover { border-color: var(--gold); }
+  .cat-card-bg {
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(26,58,107,0.3) 0%, rgba(8,18,31,0.9) 100%);
+    transition: all 0.5s;
+  }
+  .cat-card:hover .cat-card-bg { background: linear-gradient(135deg, rgba(26,58,107,0.5) 0%, rgba(8,18,31,0.7) 100%); }
+  .cat-icon-wrap {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -70%);
+    transition: transform 0.5s, opacity 0.5s;
+  }
+  .cat-card:hover .cat-icon-wrap { transform: translate(-50%, -80%); opacity: 0.8; }
+  .cat-icon {
+    width: 80px; height: 80px;
+    filter: drop-shadow(0 0 20px rgba(200,151,46,0.4));
+    animation: float 6s ease-in-out infinite;
+  }
+  .cat-card:nth-child(2) .cat-icon { animation-delay: -2s; }
+  .cat-card:nth-child(3) .cat-icon { animation-delay: -4s; }
+  .cat-card:nth-child(4) .cat-icon { animation-delay: -1s; }
+  .cat-content {
+    position: relative; z-index: 1; padding: 30px;
+    width: 100%; background: linear-gradient(0deg, rgba(8,18,31,0.95) 0%, transparent 100%);
+  }
+  .cat-name-en {
+    font-family: 'Cinzel', serif; font-size: 16px;
+    letter-spacing: 3px; color: var(--white); text-transform: uppercase;
+  }
+  .cat-name-fa {
+    font-family: 'Vazirmatn', sans-serif; font-size: 13px;
+    color: var(--gold); margin-top: 5px;
+  }
+  .cat-count {
+    font-family: 'Cinzel', serif; font-size: 10px;
+    letter-spacing: 3px; color: var(--text-muted);
+    margin-top: 8px; text-transform: uppercase;
+  }
+  .cat-arrow {
+    position: absolute; bottom: 30px; right: 30px;
+    width: 40px; height: 40px; border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--gold); font-size: 18px;
+    transform: translateY(10px); opacity: 0;
+    transition: all 0.4s;
+  }
+  .cat-card:hover .cat-arrow { transform: translateY(0); opacity: 1; }
+
+  /* ─── PRODUCTS ─── */
+  .products-header {
+    display: flex; justify-content: space-between;
+    align-items: flex-end; margin-bottom: 60px; flex-wrap: wrap; gap: 20px;
+  }
+  .filter-tabs {
+    display: flex; gap: 5px; flex-wrap: wrap;
+  }
+  .filter-tab {
+    font-family: 'Cinzel', serif; font-size: 10px;
+    letter-spacing: 2px; text-transform: uppercase;
+    padding: 10px 20px; background: transparent;
+    border: 1px solid var(--border); color: var(--text-muted);
+    cursor: pointer; transition: all 0.3s;
+  }
+  .filter-tab.active, .filter-tab:hover {
+    border-color: var(--gold); color: var(--gold);
+    background: rgba(200,151,46,0.08);
+  }
+  .products-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+  }
+  .product-card {
+    background: linear-gradient(160deg, rgba(26,58,107,0.12) 0%, rgba(8,18,31,0.8) 100%);
+    border: 1px solid rgba(26,58,107,0.3);
+    transition: all 0.4s; cursor: pointer; position: relative;
+    overflow: hidden;
+  }
+  .product-card:hover { border-color: var(--gold); transform: translateY(-5px); }
+  .product-card:hover .product-overlay { opacity: 1; }
+  .product-img {
+    width: 100%; aspect-ratio: 1;
+    display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(135deg, rgba(42,82,152,0.15) 0%, rgba(8,18,31,0.6) 100%);
+    position: relative; overflow: hidden;
+  }
+  .product-gem {
+    width: 100px; height: 100px;
+    filter: drop-shadow(0 0 15px rgba(42,82,152,0.5));
+    transition: transform 0.5s;
+  }
+  .product-card:hover .product-gem { transform: scale(1.1) rotate(5deg); }
+  .product-badge {
+    position: absolute; top: 15px; right: 15px;
+    font-family: 'Cinzel', serif; font-size: 9px;
+    letter-spacing: 2px; text-transform: uppercase;
+    padding: 5px 10px; background: var(--gold); color: var(--navy);
+    font-weight: 700;
+  }
+  .product-overlay {
+    position: absolute; inset: 0;
+    background: rgba(8,18,31,0.7);
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; transition: opacity 0.4s; gap: 15px;
+  }
+  .overlay-btn {
+    width: 44px; height: 44px; border: 1px solid rgba(244,237,216,0.4);
+    background: rgba(8,18,31,0.8);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--ivory); font-size: 16px; cursor: pointer;
+    transition: all 0.3s;
+  }
+  .overlay-btn:hover { border-color: var(--gold); color: var(--gold); background: rgba(200,151,46,0.1); }
+  .product-info { padding: 20px; }
+  .product-name-en {
+    font-family: 'Cinzel', serif; font-size: 13px;
+    letter-spacing: 1px; color: var(--white);
+    margin-bottom: 4px; font-weight: 400;
+  }
+  .product-name-fa {
+    font-family: 'Vazirmatn', sans-serif; font-size: 11px;
+    color: var(--text-muted); margin-bottom: 12px;
+  }
+  .product-price-row {
+    display: flex; align-items: center;
+    justify-content: space-between;
+  }
+  .product-price {
+    font-family: 'Cinzel', serif; font-size: 16px;
+    color: var(--gold); font-weight: 600;
+  }
+  .product-price .old {
+    font-size: 11px; color: var(--text-muted);
+    text-decoration: line-through; margin-right: 6px; font-weight: 400;
+  }
+  .product-stars { color: var(--gold); font-size: 10px; letter-spacing: 2px; }
+  .wishlist-btn {
+    background: none; border: none; cursor: pointer;
+    color: var(--text-muted); font-size: 16px; transition: color 0.3s;
+  }
+  .wishlist-btn:hover, .wishlist-btn.active { color: #e05; }
+
+  /* ─── PROCESS ─── */
+  .process-section { background: rgba(26,58,107,0.06); }
+  .process-steps {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 30px; margin-top: 70px; position: relative;
+  }
+  .process-steps::before {
+    content: ''; position: absolute;
+    top: 40px; left: 12%; right: 12%; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), var(--border), var(--border), transparent);
+  }
+  .process-step { text-align: center; padding: 20px; position: relative; }
+  .step-num {
+    width: 80px; height: 80px; border: 1px solid var(--border);
+    border-radius: 50%; display: flex; align-items: center;
+    justify-content: center; margin: 0 auto 25px;
+    font-family: 'Cinzel', serif; font-size: 24px;
+    color: var(--gold); background: var(--navy);
+    position: relative; transition: all 0.4s;
+  }
+  .process-step:hover .step-num {
+    border-color: var(--gold);
+    box-shadow: 0 0 30px rgba(200,151,46,0.2);
+  }
+  .step-title {
+    font-family: 'Cinzel', serif; font-size: 14px;
+    letter-spacing: 2px; color: var(--white);
+    text-transform: uppercase; margin-bottom: 12px;
+  }
+  .step-desc {
+    font-size: 13px; color: var(--text-muted);
+    line-height: 1.8;
+  }
+  .step-desc.fa { font-family: 'Vazirmatn', sans-serif; }
+
+  /* ─── TESTIMONIALS ─── */
+  .testimonials-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 25px; margin-top: 70px;
+  }
+  .testi-card {
+    border: 1px solid var(--border); padding: 40px 35px;
+    background: linear-gradient(160deg, rgba(26,58,107,0.1) 0%, rgba(8,18,31,0.5) 100%);
+    position: relative; transition: all 0.4s;
+  }
+  .testi-card:hover { border-color: rgba(200,151,46,0.5); transform: translateY(-3px); }
+  .testi-quote {
+    font-family: 'Cinzel', serif; font-size: 60px;
+    color: var(--gold); opacity: 0.2; line-height: 1;
+    position: absolute; top: 20px; left: 35px;
+  }
+  .testi-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px; font-style: italic;
+    color: var(--ivory-mid); line-height: 1.9;
+    margin-bottom: 30px;
+  }
+  .testi-text.fa { font-family: 'Vazirmatn', sans-serif; font-style: normal; font-size: 14px; }
+  .testi-author { display: flex; align-items: center; gap: 15px; }
+  .testi-avatar {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--lapis), var(--lapis-mid));
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cinzel', serif; font-size: 14px; color: var(--gold);
+    border: 1px solid var(--border);
+  }
+  .testi-name {
+    font-family: 'Cinzel', serif; font-size: 12px;
+    letter-spacing: 2px; color: var(--white); text-transform: uppercase;
+  }
+  .testi-loc { font-size: 11px; color: var(--text-muted); margin-top: 3px; }
+  .testi-stars { color: var(--gold); font-size: 11px; margin-bottom: 20px; }
+
+  /* ─── NEWSLETTER ─── */
+  .newsletter-section {
+    text-align: center; padding: 100px 60px;
+    background: linear-gradient(135deg, rgba(26,58,107,0.15) 0%, rgba(8,18,31,0.5) 50%, rgba(26,58,107,0.15) 100%);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    position: relative; overflow: hidden;
+  }
+  .newsletter-section::before {
+    content: 'LAJAWARD'; position: absolute;
+    font-family: 'Cinzel', serif; font-size: 150px;
+    color: var(--lapis); opacity: 0.04; letter-spacing: 20px;
+    top: 50%; left: 50%; transform: translate(-50%,-50%);
+    white-space: nowrap; user-select: none;
+  }
+  .newsletter-form {
+    display: flex; gap: 0; max-width: 500px;
+    margin: 40px auto 0; position: relative; z-index: 1;
+  }
+  .newsletter-input {
+    flex: 1; padding: 16px 24px;
+    background: rgba(26,58,107,0.15); border: 1px solid var(--border);
+    border-right: none; color: var(--ivory);
+    font-family: 'Cormorant Garamond', serif; font-size: 15px;
+    outline: none; transition: border-color 0.3s;
+  }
+  .newsletter-input::placeholder { color: var(--text-muted); }
+  .newsletter-input:focus { border-color: var(--gold); }
+  .newsletter-btn {
+    font-family: 'Cinzel', serif; font-size: 10px;
+    letter-spacing: 3px; text-transform: uppercase;
+    padding: 16px 30px; background: var(--gold);
+    color: var(--navy); border: none; cursor: pointer;
+    transition: all 0.3s; font-weight: 700;
+  }
+  .newsletter-btn:hover { background: var(--gold-light); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: #050D18; padding: 80px 60px 40px;
+    border-top: 1px solid var(--border);
+  }
+  .footer-top {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 60px; padding-bottom: 60px;
+    border-bottom: 1px solid var(--border);
+  }
+  .footer-brand .logo-en {
+    font-family: 'Cinzel', serif; font-size: 20px;
+    letter-spacing: 3px; color: var(--gold);
+  }
+  .footer-brand .logo-fa {
+    font-family: 'Vazirmatn', sans-serif; font-size: 14px;
+    color: var(--ivory-mid); margin-top: 4px;
+  }
+  .footer-brand p {
+    font-size: 13px; color: var(--text-muted);
+    line-height: 2; margin-top: 20px; max-width: 260px;
+  }
+  .footer-brand p.fa { font-family: 'Vazirmatn', sans-serif; font-size: 12px; }
+  .footer-social {
+    display: flex; gap: 12px; margin-top: 30px; flex-wrap: wrap;
+  }
+  .social-link {
+    width: 38px; height: 38px; border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--text-muted); font-size: 15px; text-decoration: none;
+    transition: all 0.3s; cursor: pointer;
+  }
+  .social-link:hover { border-color: var(--gold); color: var(--gold); }
+  .footer-col h4 {
+    font-family: 'Cinzel', serif; font-size: 11px;
+    letter-spacing: 3px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 25px;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 12px; }
+  .footer-col ul li a {
+    font-size: 13px; color: var(--text-muted);
+    text-decoration: none; transition: color 0.3s;
+    letter-spacing: 0.5px;
+  }
+  .footer-col ul li a.fa { font-family: 'Vazirmatn', sans-serif; font-size: 12px; }
+  .footer-col ul li a:hover { color: var(--gold); }
+  .footer-bottom {
+    display: flex; justify-content: space-between;
+    align-items: center; padding-top: 30px; flex-wrap: gap;
+  }
+  .footer-copy {
+    font-size: 11px; color: var(--text-muted);
+    letter-spacing: 2px; font-family: 'Cinzel', serif;
+  }
+  .footer-made {
+    font-size: 11px; color: var(--text-muted);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .footer-made span { color: var(--gold); }
+
+  /* ─── CART SIDEBAR ─── */
+  .cart-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.6);
+    z-index: 2000; opacity: 0; pointer-events: none;
+    transition: opacity 0.4s; backdrop-filter: blur(5px);
+  }
+  .cart-overlay.open { opacity: 1; pointer-events: all; }
+  .cart-sidebar {
+    position: fixed; top: 0; right: -440px; width: 440px; height: 100%;
+    background: #0B1929; border-left: 1px solid var(--border);
+    z-index: 2001; transition: right 0.5s cubic-bezier(.16,1,.3,1);
+    display: flex; flex-direction: column;
+  }
+  .cart-sidebar.open { right: 0; }
+  .cart-header {
+    padding: 35px 35px 25px;
+    border-bottom: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .cart-header h3 {
+    font-family: 'Cinzel', serif; font-size: 14px;
+    letter-spacing: 4px; color: var(--white); text-transform: uppercase;
+  }
+  .cart-close {
+    background: none; border: none; cursor: pointer;
+    color: var(--text-muted); font-size: 22px; transition: color 0.3s;
+  }
+  .cart-close:hover { color: var(--gold); }
+  .cart-items { flex: 1; overflow-y: auto; padding: 25px 35px; }
+  .cart-empty {
+    text-align: center; padding: 60px 20px;
+    color: var(--text-muted);
+  }
+  .cart-empty-icon { font-size: 50px; margin-bottom: 20px; opacity: 0.3; }
+  .cart-empty p {
+    font-family: 'Cinzel', serif; font-size: 12px;
+    letter-spacing: 2px; color: var(--text-muted);
+  }
+  .cart-item {
+    display: flex; gap: 15px; padding: 20px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .cart-item-img {
+    width: 70px; height: 70px;
+    background: linear-gradient(135deg, rgba(42,82,152,0.2), rgba(8,18,31,0.8));
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .cart-item-img svg { width: 40px; height: 40px; }
+  .cart-item-info { flex: 1; }
+  .cart-item-name {
+    font-family: 'Cinzel', serif; font-size: 12px;
+    letter-spacing: 1px; color: var(--white); margin-bottom: 5px;
+  }
+  .cart-item-sub { font-size: 11px; color: var(--text-muted); margin-bottom: 10px; }
+  .cart-item-price { font-family: 'Cinzel', serif; font-size: 14px; color: var(--gold); }
+  .cart-item-remove { background: none; border: none; cursor: pointer; color: var(--text-muted); font-size: 14px; transition: color 0.3s; }
+  .cart-item-remove:hover { color: #e05; }
+  .cart-footer { padding: 25px 35px; border-top: 1px solid var(--border); }
+  .cart-total {
+    display: flex; justify-content: space-between;
+    align-items: center; margin-bottom: 20px;
+  }
+  .cart-total span:first-child {
+    font-family: 'Cinzel', serif; font-size: 11px;
+    letter-spacing: 3px; color: var(--text-muted); text-transform: uppercase;
+  }
+  .cart-total-price { font-family: 'Cinzel', serif; font-size: 22px; color: var(--gold); }
+  .checkout-btn {
+    width: 100%; padding: 16px; background: var(--gold);
+    color: var(--navy); border: none; cursor: pointer;
+    font-family: 'Cinzel', serif; font-size: 11px;
+    letter-spacing: 4px; text-transform: uppercase;
+    font-weight: 700; transition: all 0.3s; margin-bottom: 12px;
+  }
+  .checkout-btn:hover { background: var(--gold-light); }
+
+  /* ─── QUICK VIEW MODAL ─── */
+  .modal-overlay {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.85); backdrop-filter: blur(8px);
+    z-index: 3000; opacity: 0; pointer-events: none;
+    transition: opacity 0.4s; display: flex;
+    align-items: center; justify-content: center; padding: 40px;
+  }
+  .modal-overlay.open { opacity: 1; pointer-events: all; }
+  .modal-box {
+    background: #0B1929; border: 1px solid var(--border);
+    max-width: 800px; width: 100%;
+    display: grid; grid-template-columns: 1fr 1fr;
+    transform: scale(0.95); transition: transform 0.4s;
+    max-height: 90vh; overflow: auto;
+  }
+  .modal-overlay.open .modal-box { transform: scale(1); }
+  .modal-img {
+    background: linear-gradient(135deg, rgba(42,82,152,0.2), rgba(8,18,31,0.9));
+    display: flex; align-items: center; justify-content: center;
+    min-height: 350px; border-right: 1px solid var(--border);
+  }
+  .modal-img svg { width: 200px; height: 200px; }
+  .modal-info { padding: 50px 40px; }
+  .modal-close {
+    position: absolute; top: 20px; right: 20px;
+    background: none; border: 1px solid var(--border);
+    color: var(--ivory); width: 36px; height: 36px;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; font-size: 16px; transition: all 0.3s;
+  }
+  .modal-close:hover { border-color: var(--gold); color: var(--gold); }
+  .modal-box { position: relative; }
+  .modal-cat {
+    font-family: 'Cinzel', serif; font-size: 9px;
+    letter-spacing: 4px; color: var(--gold); text-transform: uppercase;
+    margin-bottom: 15px;
+  }
+  .modal-title {
+    font-family: 'Cinzel', serif; font-size: 22px;
+    color: var(--white); font-weight: 400; margin-bottom: 8px;
+  }
+  .modal-title-fa {
+    font-family: 'Vazirmatn', sans-serif; font-size: 16px;
+    color: var(--ivory-mid); margin-bottom: 20px;
+  }
+  .modal-price {
+    font-family: 'Cinzel', serif; font-size: 28px;
+    color: var(--gold); margin-bottom: 25px;
+  }
+  .modal-desc {
+    font-size: 13px; color: var(--text-muted);
+    line-height: 2; margin-bottom: 25px;
+  }
+  .modal-desc.fa { font-family: 'Vazirmatn', sans-serif; }
+  .modal-attrs { margin-bottom: 30px; }
+  .modal-attr {
+    display: flex; justify-content: space-between;
+    padding: 10px 0; border-bottom: 1px solid rgba(26,58,107,0.3);
+    font-size: 12px;
+  }
+  .modal-attr .label { color: var(--text-muted); }
+  .modal-attr .val { color: var(--ivory); font-family: 'Cinzel', serif; letter-spacing: 1px; }
+  .modal-add {
+    width: 100%; padding: 16px; background: var(--gold);
+    color: var(--navy); border: none; cursor: pointer;
+    font-family: 'Cinzel', serif; font-size: 11px;
+    letter-spacing: 4px; text-transform: uppercase;
+    font-weight: 700; transition: all 0.3s;
+  }
+  .modal-add:hover { background: var(--gold-light); }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes shimmer {
+    0% { background-position: -200% center; }
+    100% { background-position: 200% center; }
+  }
+
+  /* ─── SEARCH BAR ─── */
+  .search-bar {
+    display: flex; align-items: center; gap: 10px;
+    border: 1px solid var(--border); background: rgba(26,58,107,0.1);
+    padding: 10px 20px; width: 260px; transition: all 0.3s;
+  }
+  .search-bar:focus-within { border-color: var(--gold); }
+  .search-bar input {
+    background: none; border: none; outline: none;
+    color: var(--ivory); font-family: 'Cinzel', serif;
+    font-size: 11px; letter-spacing: 2px; width: 100%;
+  }
+  .search-bar input::placeholder { color: var(--text-muted); }
+  .search-bar svg { color: var(--text-muted); flex-shrink: 0; }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 1024px) {
+    nav { padding: 18px 30px; }
+    nav.scrolled { padding: 12px 30px; }
+    section { padding: 80px 30px; }
+    .hero-content { padding: 0 30px; max-width: 65%; }
+    .hero-stone { width: 280px; height: 280px; right: 3%; }
+    .products-grid { grid-template-columns: repeat(3, 1fr); }
+    .footer-top { grid-template-columns: 1fr 1fr; gap: 40px; }
+  }
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .hero-content { max-width: 100%; padding: 0 25px; }
+    .hero-stone { display: none; }
+    .story-section { grid-template-columns: 1fr; }
+    .categories-grid { grid-template-columns: 1fr; }
+    .cat-card:first-child { grid-column: span 1; height: 280px; }
+    .products-grid { grid-template-columns: repeat(2, 1fr); }
+    .process-steps { grid-template-columns: repeat(2, 1fr); }
+    .process-steps::before { display: none; }
+    .testimonials-grid { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr; gap: 30px; }
+    .footer-bottom { flex-direction: column; gap: 15px; text-align: center; }
+    .modal-box { grid-template-columns: 1fr; }
+    .modal-img { display: none; }
+    .cart-sidebar { width: 100%; right: -100%; }
+    footer { padding: 60px 25px 30px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Custom Cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- Navigation -->
+<nav id="navbar">
+  <div class="nav-logo" onclick="scrollToTop()">
+    <span class="logo-en">Badakhshan Lajaward</span>
+    <span class="logo-fa">لاجورد بدخشان</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#story" data-en="Our Story" data-fa="داستان ما">داستان ما</a></li>
+    <li><a href="#categories" data-en="Collections" data-fa="مجموعه‌ها">مجموعه‌ها</a></li>
+    <li><a href="#products" data-en="Shop" data-fa="فروشگاه">فروشگاه</a></li>
+    <li><a href="#process" data-en="Craftsmanship" data-fa="هنر ساخت">هنر ساخت</a></li>
+    <li><a href="#contact" data-en="Contact" data-fa="تماس">تماس</a></li>
+  </ul>
+  <div class="nav-actions">
+    <div class="search-bar">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input type="text" placeholder="جستجو..." id="searchInput">
+    </div>
+    <button class="lang-toggle" id="langBtn" onclick="toggleLang()">EN</button>
+    <button class="cart-btn" onclick="openCart()">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+      <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-orb hero-orb-1"></div>
+  <div class="hero-orb hero-orb-2"></div>
+  <div class="hero-orb hero-orb-3"></div>
+
+  <div class="hero-stone">
+    <svg class="stone-svg" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="lapG" cx="35%" cy="35%" r="65%">
+          <stop offset="0%" stop-color="#4A7EC5"/>
+          <stop offset="30%" stop-color="#1E3A6E"/>
+          <stop offset="60%" stop-color="#0D2044"/>
+          <stop offset="100%" stop-color="#060E1F"/>
+        </radialGradient>
+        <radialGradient id="lapG2" cx="60%" cy="40%" r="50%">
+          <stop offset="0%" stop-color="#6B9BD2" stop-opacity="0.4"/>
+          <stop offset="100%" stop-color="transparent"/>
+        </radialGradient>
+        <radialGradient id="goldVein" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#C8972E" stop-opacity="0.8"/>
+          <stop offset="100%" stop-color="#C8972E" stop-opacity="0"/>
+        </radialGradient>
+        <filter id="glow">
+          <feGaussianBlur stdDeviation="8" result="blur"/>
+          <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+        </filter>
+      </defs>
+      <!-- Main stone body - rough lapis shape -->
+      <polygon points="200,40 310,90 360,180 340,290 260,355 140,360 70,290 55,175 100,85" fill="url(#lapG)" />
+      <polygon points="200,40 310,90 360,180 340,290 260,355 140,360 70,290 55,175 100,85" fill="url(#lapG2)" />
+      <!-- Gold veins (pyrite) -->
+      <path d="M120,120 Q180,95 240,130 Q270,145 300,160" stroke="#C8972E" stroke-width="1.5" fill="none" opacity="0.6"/>
+      <path d="M90,200 Q130,185 160,210 Q190,230 230,220" stroke="#C8972E" stroke-width="1" fill="none" opacity="0.4"/>
+      <path d="M170,250 Q210,235 250,260 Q280,275 310,265" stroke="#E8B84B" stroke-width="1.2" fill="none" opacity="0.5"/>
+      <path d="M140,170 Q165,155 185,175" stroke="#C8972E" stroke-width="2" fill="none" opacity="0.7"/>
+      <!-- White calcite patches -->
+      <ellipse cx="160" cy="150" rx="18" ry="10" fill="white" opacity="0.06" transform="rotate(-20 160 150)"/>
+      <ellipse cx="270" cy="220" rx="12" ry="7" fill="white" opacity="0.05" transform="rotate(15 270 220)"/>
+      <!-- Highlight -->
+      <ellipse cx="155" cy="130" rx="50" ry="30" fill="url(#lapG2)" opacity="0.5" transform="rotate(-15 155 130)"/>
+      <!-- Sparkle points -->
+      <circle cx="180" cy="125" r="2" fill="#E8B84B" opacity="0.9" filter="url(#glow)"/>
+      <circle cx="260" cy="155" r="1.5" fill="#F5D98A" opacity="0.7"/>
+      <circle cx="150" cy="220" r="1.5" fill="#C8972E" opacity="0.6"/>
+      <circle cx="300" cy="240" r="2" fill="#E8B84B" opacity="0.5"/>
+      <!-- Edge shimmer -->
+      <polygon points="200,40 310,90 360,180 340,290 260,355 140,360 70,290 55,175 100,85" fill="none" stroke="#2A5298" stroke-width="1.5" opacity="0.5"/>
+      <polygon points="200,40 310,90 360,180 340,290 260,355 140,360 70,290 55,175 100,85" fill="none" stroke="#C8972E" stroke-width="0.5" opacity="0.3"/>
+    </svg>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-badge">
+      <div class="dot"></div>
+      <span data-en="Authentic · Badakhshan · Afghanistan" data-fa="اصیل · بدخشان · افغانستان">اصیل · بدخشان · افغانستان</span>
+    </div>
+    <h1 class="hero-title-en">Badakhshan<br>Lajaward</h1>
+    <h2 class="hero-title-fa">هنر لاجورد<br>از دل بدخشان</h2>
+    <div class="hero-divider"></div>
+    <p class="hero-sub fa" data-en="Rare lapis lazuli from the ancient mines of Badakhshan, Afghanistan — hand-crafted into timeless jewelry that carries centuries of heritage." data-fa="لاجورد نایاب از معادن کهن بدخشان افغانستان — دست‌ساز در قالب زیورآلاتی بی‌زمان که قرن‌ها میراث را در خود دارد.">لاجورد نایاب از معادن کهن بدخشان افغانستان — دست‌ساز در قالب زیورآلاتی بی‌زمان که قرن‌ها میراث را در خود دارد.</p>
+    <div class="hero-actions">
+      <a href="#products" class="btn-primary"><span data-en="Explore Collection" data-fa="کاوش مجموعه">کاوش مجموعه</span></a>
+      <a href="#story" class="btn-outline" data-en="Our Story" data-fa="داستان ما">داستان ما</a>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <span data-en="Scroll" data-fa="اسکرول">اسکرول</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- Marquee -->
+<div class="marquee-section">
+  <div class="marquee-track" id="marqueeTrack">
+    <!-- Items duplicated for seamless loop -->
+    <div class="marquee-item"><span class="gem">◆</span><span data-en="Handcrafted Jewelry" data-fa="زیورآلات دست‌ساز">زیورآلات دست‌ساز</span></div>
+    <div class="marquee-item"><span class="gem">◆</span><span data-en="Authentic Lapis Lazuli" data-fa="لاجورد اصیل">لاجورد اصیل</span></div>
+    <div class="marquee-item"><span class="gem">◆</span><span data-en="Badakhshan Heritage" data-fa="میراث بدخشان">میراث بدخشان</span></div>
+    <div class="marquee-item"><span class="gem">◆</span><span data-en="Luxury Afghan Gems" data-fa="سنگ‌های قیمتی افغانی">سنگ‌های قیمتی افغانی</span></div>
+    <div class="marquee-item"><span class="gem">◆</span><span data-en="Free Worldwide Shipping" data-fa="ارسال رایگان جهانی">ارسال رایگان جهانی</span></div>
+    <div class="marquee-item"><span class="gem">◆</span><span data-en="Certified Authenticity" data-fa="گواهی اصالت">گواهی اصالت</span></div>
+    <!-- Duplicate -->
+    <div class="marquee-item"><span class="gem">◆</span><span>زیورآلات دست‌ساز</span></div>
+    <div class="marquee-item"><span class="gem">◆</span><span>لاجورد اصیل</span></div>
+    <div class="marquee-item"><span class="gem">◆</span><span>میراث بدخشان</span></div>
+    <div class="marquee-item"><span class="gem">◆</span><span>سنگ‌های قیمتی افغانی</span></div>
+    <div class="marquee-item"><span class="gem">◆</span><span>ارسال رایگان جهانی</span></div>
+    <div class="marquee-item"><span class="gem">◆</span><span>گواهی اصالت</span></div>
+  </div>
+</div>
+
+<!-- Story Section -->
+<section id="story">
+  <div class="story-section reveal">
+    <div class="story-visual">
+      <div class="story-frame">
+        <svg class="story-lapis-art" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="sg" cx="40%" cy="35%" r="60%">
+              <stop offset="0%" stop-color="#3D6FC4"/>
+              <stop offset="50%" stop-color="#1A3A6B"/>
+              <stop offset="100%" stop-color="#08121F"/>
+            </radialGradient>
+          </defs>
+          <polygon points="150,30 240,75 270,160 240,240 150,270 60,240 30,155 60,70" fill="url(#sg)"/>
+          <path d="M80,100 Q130,80 180,110 Q210,125 235,140" stroke="#C8972E" stroke-width="2" fill="none" opacity="0.7"/>
+          <path d="M65,165 Q100,150 135,170" stroke="#E8B84B" stroke-width="1.5" fill="none" opacity="0.5"/>
+          <path d="M130,195 Q170,180 210,200" stroke="#C8972E" stroke-width="1" fill="none" opacity="0.4"/>
+          <circle cx="150" cy="110" r="3" fill="#F5D98A" opacity="0.9"/>
+          <circle cx="100" cy="155" r="2" fill="#E8B84B" opacity="0.7"/>
+          <circle cx="200" cy="185" r="2.5" fill="#C8972E" opacity="0.8"/>
+          <polygon points="150,30 240,75 270,160 240,240 150,270 60,240 30,155 60,70" fill="none" stroke="#2A5298" stroke-width="1" opacity="0.4"/>
+        </svg>
+        <div class="story-accent">لاجورد</div>
+      </div>
+    </div>
+    <div class="story-text">
+      <div class="section-label" data-en="Our Heritage" data-fa="میراث ما">میراث ما</div>
+      <h2 class="section-title-fa" data-en="The Soul of Badakhshan" data-fa="روح بدخشان">روح بدخشان</h2>
+      <p class="fa" data-en="For over 6,000 years, the mountains of Badakhshan in northeastern Afghanistan have yielded the world's finest lapis lazuli — the prized blue stone that adorned the golden mask of Tutankhamun and the paintings of the Renaissance masters." data-fa="بیش از ۶۰۰۰ سال است که کوه‌های بدخشان در شمال‌شرق افغانستان، نفیس‌ترین لاجورد جهان را به بشریت هدیه داده‌اند — سنگ آبی ارزشمندی که ماسک طلایی توت‌عنخ‌آمون را آراسته و رنگ‌دانه نقاشی‌های استادان رنسانس بوده است.">بیش از ۶۰۰۰ سال است که کوه‌های بدخشان در شمال‌شرق افغانستان، نفیس‌ترین لاجورد جهان را به بشریت هدیه داده‌اند — سنگ آبی ارزشمندی که ماسک طلایی توت‌عنخ‌آمون را آراسته و رنگ‌دانه نقاشی‌های استادان رنسانس بوده است.</p>
+      <p class="fa" data-en="Each piece in our collection is a bridge between this ancient legacy and the modern world — hand-cut, hand-set, and crafted by master artisans who have inherited their skills across generations." data-fa="هر قطعه از مجموعه ما پلی میان این میراث کهن و دنیای مدرن است — دست‌تراش، دست‌ساز، و توسط استادکارانی که مهارت خود را از نسل‌های پیشین به ارث برده‌اند.">هر قطعه از مجموعه ما پلی میان این میراث کهن و دنیای مدرن است — دست‌تراش، دست‌ساز، و توسط استادکارانی که مهارت خود را از نسل‌های پیشین به ارث برده‌اند.</p>
+      <div class="story-stats">
+        <div class="stat-item">
+          <span class="stat-number">6000+</span>
+          <span class="stat-label" data-fa="سال تاریخ استخراج" data-en="Years of mining history">سال تاریخ استخراج</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">100%</span>
+          <span class="stat-label" data-fa="اصیل و دست‌ساز" data-en="Authentic & handcrafted">اصیل و دست‌ساز</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">500+</span>
+          <span class="stat-label" data-fa="مشتری راضی جهانی" data-en="Satisfied global customers">مشتری راضی جهانی</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">50+</span>
+          <span class="stat-label" data-fa="طراحی منحصربه‌فرد" data-en="Unique designs">طراحی منحصربه‌فرد</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Categories Section -->
+<section id="categories" class="categories-section">
+  <div class="reveal">
+    <div class="section-label" data-en="Collections" data-fa="مجموعه‌ها">مجموعه‌ها</div>
+    <h2 class="section-title" data-en="Explore Our World" data-fa="دنیای ما را کشف کنید">دنیای ما را کشف کنید</h2>
+  </div>
+  <div class="categories-grid reveal">
+    <div class="cat-card" onclick="filterProducts('women')">
+      <div class="cat-card-bg"></div>
+      <div class="cat-icon-wrap">
+        <svg class="cat-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <defs><radialGradient id="cg1" cx="35%" cy="35%" r="65%"><stop offset="0%" stop-color="#4A7EC5"/><stop offset="100%" stop-color="#0D2044"/></radialGradient></defs>
+          <!-- Necklace -->
+          <circle cx="50" cy="40" r="22" fill="none" stroke="#C8972E" stroke-width="1.5"/>
+          <circle cx="50" cy="62" r="14" fill="url(#cg1)" stroke="#2A5298" stroke-width="1"/>
+          <circle cx="50" cy="62" r="10" fill="#1A3A6B"/>
+          <circle cx="45" cy="57" r="2" fill="#6B9BD2" opacity="0.6"/>
+          <path d="M35,40 Q50,30 65,40" stroke="#E8B84B" stroke-width="1" fill="none" opacity="0.6"/>
+        </svg>
+      </div>
+      <div class="cat-content">
+        <div class="cat-name-en" data-en="Women's Collection" data-fa="مجموعه زنانه">مجموعه زنانه</div>
+        <div class="cat-name-fa" data-en="Rings · Necklaces · Earrings · Bracelets" data-fa="انگشتر · گردنبند · گوشواره · دستبند">انگشتر · گردنبند · گوشواره · دستبند</div>
+        <div class="cat-count" data-en="32 pieces" data-fa="۳۲ قطعه">۳۲ قطعه</div>
+      </div>
+      <div class="cat-arrow">→</div>
+    </div>
+    <div class="cat-card" onclick="filterProducts('men')">
+      <div class="cat-card-bg"></div>
+      <div class="cat-icon-wrap">
+        <svg class="cat-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <defs><radialGradient id="cg2" cx="35%" cy="35%" r="65%"><stop offset="0%" stop-color="#3D6FC4"/><stop offset="100%" stop-color="#0A1628"/></radialGradient></defs>
+          <!-- Ring -->
+          <circle cx="50" cy="50" r="28" fill="none" stroke="#C8972E" stroke-width="2"/>
+          <circle cx="50" cy="50" r="18" fill="url(#cg2)" stroke="#2A5298" stroke-width="1.5"/>
+          <polygon points="50,30 58,44 74,44 62,54 66,70 50,60 34,70 38,54 26,44 42,44" fill="#1A3A6B" stroke="#C8972E" stroke-width="0.8" opacity="0.8"/>
+        </svg>
+      </div>
+      <div class="cat-content">
+        <div class="cat-name-en" data-en="Men's Collection" data-fa="مجموعه مردانه">مجموعه مردانه</div>
+        <div class="cat-name-fa" data-en="Rings · Tasbih · Cufflinks" data-fa="انگشتر · تسبیح · اکسسوری">انگشتر · تسبیح · اکسسوری</div>
+        <div class="cat-count" data-en="18 pieces" data-fa="۱۸ قطعه">۱۸ قطعه</div>
+      </div>
+      <div class="cat-arrow">→</div>
+    </div>
+    <div class="cat-card" onclick="filterProducts('sets')">
+      <div class="cat-card-bg"></div>
+      <div class="cat-icon-wrap">
+        <svg class="cat-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <defs><radialGradient id="cg3" cx="40%" cy="40%" r="60%"><stop offset="0%" stop-color="#4A7EC5"/><stop offset="100%" stop-color="#060E1F"/></radialGradient></defs>
+          <polygon points="50,15 62,38 88,38 68,54 76,78 50,62 24,78 32,54 12,38 38,38" fill="url(#cg3)" stroke="#C8972E" stroke-width="1"/>
+          <polygon points="50,25 59,43 79,43 64,54 70,72 50,60 30,72 36,54 21,43 41,43" fill="none" stroke="#E8B84B" stroke-width="0.5" opacity="0.5"/>
+        </svg>
+      </div>
+      <div class="cat-content">
+        <div class="cat-name-en" data-en="Jewelry Sets" data-fa="ست زیورآلات">ست زیورآلات</div>
+        <div class="cat-name-fa" data-en="Complete matching collections" data-fa="مجموعه‌های ست کامل">مجموعه‌های ست کامل</div>
+        <div class="cat-count" data-en="12 sets" data-fa="۱۲ ست">۱۲ ست</div>
+      </div>
+      <div class="cat-arrow">→</div>
+    </div>
+    <div class="cat-card" onclick="filterProducts('tasbih')">
+      <div class="cat-card-bg"></div>
+      <div class="cat-icon-wrap">
+        <svg class="cat-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <defs><radialGradient id="cg4" cx="30%" cy="30%" r="70%"><stop offset="0%" stop-color="#5A8ED4"/><stop offset="100%" stop-color="#0D2044"/></radialGradient></defs>
+          <circle cx="50" cy="25" r="10" fill="url(#cg4)" stroke="#C8972E" stroke-width="1"/>
+          <circle cx="75" cy="50" r="8" fill="url(#cg4)" stroke="#C8972E" stroke-width="1"/>
+          <circle cx="60" cy="75" r="8" fill="url(#cg4)" stroke="#C8972E" stroke-width="1"/>
+          <circle cx="35" cy="72" r="8" fill="url(#cg4)" stroke="#C8972E" stroke-width="1"/>
+          <circle cx="22" cy="48" r="8" fill="url(#cg4)" stroke="#C8972E" stroke-width="1"/>
+          <path d="M50,35 Q65,40 73,50 Q80,63 62,73 Q48,80 38,72 Q25,65 24,52 Q22,38 40,28" stroke="#C8972E" stroke-width="1" fill="none" opacity="0.5"/>
+        </svg>
+      </div>
+      <div class="cat-content">
+        <div class="cat-name-en" data-en="Tasbih & Beads" data-fa="تسبیح و مهره">تسبیح و مهره</div>
+        <div class="cat-name-fa" data-en="Prayer beads & decorative" data-fa="تسبیح نماز و تزئینی">تسبیح نماز و تزئینی</div>
+        <div class="cat-count" data-en="15 designs" data-fa="۱۵ طراحی">۱۵ طراحی</div>
+      </div>
+      <div class="cat-arrow">→</div>
+    </div>
+  </div>
+</section>
+
+<!-- Products Section -->
+<section id="products">
+  <div class="products-header reveal">
+    <div>
+      <div class="section-label" data-en="Shop" data-fa="فروشگاه">فروشگاه</div>
+      <h2 class="section-title" data-en="Featured Pieces" data-fa="محصولات ویژه">محصولات ویژه</h2>
+    </div>
+    <div class="filter-tabs">
+      <button class="filter-tab active" onclick="filterProducts('all')" data-en="All" data-fa="همه">همه</button>
+      <button class="filter-tab" onclick="filterProducts('women')" data-en="Women" data-fa="زنانه">زنانه</button>
+      <button class="filter-tab" onclick="filterProducts('men')" data-en="Men" data-fa="مردانه">مردانه</button>
+      <button class="filter-tab" onclick="filterProducts('sets')" data-en="Sets" data-fa="ست">ست</button>
+      <button class="filter-tab" onclick="filterProducts('tasbih')" data-en="Tasbih" data-fa="تسبیح">تسبیح</button>
+    </div>
+  </div>
+  <div class="products-grid reveal" id="productsGrid"></div>
+</section>
+
+<!-- Process Section -->
+<section id="process" class="process-section">
+  <div class="reveal" style="text-align:center">
+    <div class="section-label" style="justify-content:center" data-en="The Art" data-fa="هنر ساخت">هنر ساخت</div>
+    <h2 class="section-title" data-en="From Mine to Masterpiece" data-fa="از معدن تا شاهکار">از معدن تا شاهکار</h2>
+  </div>
+  <div class="process-steps reveal">
+    <div class="process-step">
+      <div class="step-num">۱</div>
+      <h3 class="step-title" data-en="Mining" data-fa="استخراج">استخراج</h3>
+      <p class="step-desc fa" data-en="Raw lapis lazuli hand-extracted from the ancient Sar-e-Sang mines of Badakhshan at 5,000m altitude." data-fa="لاجورد خام با دست از معادن کهن سار-ای-سنگ بدخشان در ارتفاع ۵۰۰۰ متری استخراج می‌شود.">لاجورد خام با دست از معادن کهن سار-ای-سنگ بدخشان در ارتفاع ۵۰۰۰ متری استخراج می‌شود.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-num">۲</div>
+      <h3 class="step-title" data-en="Selection" data-fa="انتخاب">انتخاب</h3>
+      <p class="step-desc fa" data-en="Expert gemologists hand-select only Grade A stones with the deepest royal blue color and golden pyrite veins." data-fa="کارشناسان سنگ‌شناس تنها سنگ‌های درجه A با عمیق‌ترین رنگ آبی سلطنتی و رگه‌های طلایی پیریت را انتخاب می‌کنند.">کارشناسان سنگ‌شناس تنها سنگ‌های درجه A را انتخاب می‌کنند.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-num">۳</div>
+      <h3 class="step-title" data-en="Crafting" data-fa="ساخت">ساخت</h3>
+      <p class="step-desc fa" data-en="Master artisans shape, polish, and set each stone by hand using centuries-old techniques passed down through generations." data-fa="استادکاران هر سنگ را به دست شکل می‌دهند، صیقل می‌زنند و با تکنیک‌های کهن نسل‌به‌نسل کار می‌کنند.">استادکاران هر سنگ را به دست شکل می‌دهند و با تکنیک‌های کهن کار می‌کنند.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-num">۴</div>
+      <h3 class="step-title" data-en="Certified" data-fa="گواهی">گواهی</h3>
+      <p class="step-desc fa" data-en="Every piece comes with a certificate of authenticity, detailing the stone's origin, grade, and unique characteristics." data-fa="هر قطعه با گواهی اصالت ارائه می‌شود که مبدأ، درجه و ویژگی‌های منحصر‌به‌فرد سنگ را مشخص می‌کند.">هر قطعه با گواهی اصالت کامل ارائه می‌شود.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section id="testimonials">
+  <div class="reveal" style="text-align:center">
+    <div class="section-label" style="justify-content:center" data-en="Reviews" data-fa="نظرات مشتریان">نظرات مشتریان</div>
+    <h2 class="section-title" data-en="Voices of Our Patrons" data-fa="صدای مشتریان ما">صدای مشتریان ما</h2>
+  </div>
+  <div class="testimonials-grid reveal">
+    <div class="testi-card">
+      <div class="testi-quote">"</div>
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text fa" data-en="The lapis ring I ordered is absolutely breathtaking. The depth of color and the quality of craftsmanship far exceeded my expectations. This is true heritage jewelry." data-fa="انگشتر لاجوردی که سفارش دادم واقعاً خیره‌کننده است. عمق رنگ و کیفیت ساخت بسیار فراتر از انتظارم بود. این یک زیورآلات میراثی واقعی است.">انگشتر لاجوردی که سفارش دادم واقعاً خیره‌کننده است. عمق رنگ و کیفیت ساخت بسیار فراتر از انتظارم بود.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">SC</div>
+        <div>
+          <div class="testi-name">Sarah Chen</div>
+          <div class="testi-loc">Dubai, UAE</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-quote">"</div>
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text fa" data-en="I purchased a tasbih set as a gift for my father. He was moved to tears by the authenticity and beauty. Knowing it came from the historic mines of Badakhshan makes it priceless." data-fa="ست تسبیح را به عنوان هدیه برای پدرم خریدم. او از اصالت و زیبایی آن به اشک افتاد. دانستن اینکه از معادن تاریخی بدخشان آمده، آن را بی‌قیمت می‌کند.">ست تسبیح را به عنوان هدیه برای پدرم خریدم. از اصالت و زیبایی آن به اشک افتاد.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">AR</div>
+        <div>
+          <div class="testi-name">Ahmad Rashidi</div>
+          <div class="testi-loc">Tehran, Iran</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-quote">"</div>
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text fa" data-en="The packaging alone felt like unwrapping a treasure. The necklace set is stunning — I've received countless compliments. Truly a luxury brand worth every penny." data-fa="بسته‌بندی به تنهایی مثل باز کردن یک گنج بود. ست گردنبند خیره‌کننده است — تعریف‌های بی‌شماری دریافت کرده‌ام. یک برند لوکس واقعی که ارزش هر قیمتی را دارد.">بسته‌بندی مثل باز کردن یک گنج بود. ست گردنبند خیره‌کننده است.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">LM</div>
+        <div>
+          <div class="testi-name">Layla Mansouri</div>
+          <div class="testi-loc">London, UK</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Newsletter -->
+<section class="newsletter-section" id="contact">
+  <div class="reveal">
+    <div class="section-label" style="justify-content:center" data-en="Stay Connected" data-fa="در ارتباط باشید">در ارتباط باشید</div>
+    <h2 class="section-title" data-en="Join the Inner Circle" data-fa="به دایره ما بپیوندید">به دایره ما بپیوندید</h2>
+    <p style="font-family:'Vazirmatn',sans-serif; font-size:14px; color:var(--text-muted); max-width:500px; margin:0 auto; line-height:2; position:relative; z-index:1" data-en="Subscribe to receive exclusive previews, early access to new collections, and stories from the heart of Badakhshan." data-fa="برای دریافت پیش‌نمایش اختصاصی، دسترسی زودهنگام به مجموعه‌های جدید و داستان‌هایی از دل بدخشان مشترک شوید.">برای دریافت پیش‌نمایش اختصاصی، دسترسی زودهنگام به مجموعه‌های جدید و داستان‌هایی از دل بدخشان مشترک شوید.</p>
+    <div class="newsletter-form">
+      <input class="newsletter-input" type="email" placeholder="ایمیل شما..." id="nlEmail">
+      <button class="newsletter-btn" onclick="subscribeNL()" data-en="Subscribe" data-fa="عضویت">عضویت</button>
+    </div>
+    <p id="nlMsg" style="font-family:'Cinzel',serif; font-size:11px; color:var(--gold); letter-spacing:2px; margin-top:15px; height:20px; position:relative;z-index:1"></p>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="logo-en">Badakhshan Lajaward</div>
+      <div class="logo-fa">لاجورد بدخشان</div>
+      <p class="fa" data-en="Bringing the ancient heritage of Badakhshan's lapis lazuli to the world through artisan-crafted luxury jewelry." data-fa="آوردن میراث کهن لاجورد بدخشان به جهان از طریق زیورآلات لوکس دست‌ساز.">آوردن میراث کهن لاجورد بدخشان به جهان از طریق زیورآلات لوکس دست‌ساز.</p>
+      <div class="footer-social">
+        <a class="social-link" title="Instagram">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        </a>
+        <a class="social-link" title="WhatsApp">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
+        </a>
+        <a class="social-link" title="Telegram">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 2L11 13"/><path d="M22 2L15 22l-4-9-9-4 20-7z"/></svg>
+        </a>
+        <a class="social-link" title="Facebook">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4 data-en="Shop" data-fa="فروشگاه">فروشگاه</h4>
+      <ul>
+        <li><a href="#" class="fa" data-en="Women's Jewelry" data-fa="زیورآلات زنانه">زیورآلات زنانه</a></li>
+        <li><a href="#" class="fa" data-en="Men's Jewelry" data-fa="زیورآلات مردانه">زیورآلات مردانه</a></li>
+        <li><a href="#" class="fa" data-en="Jewelry Sets" data-fa="ست زیورآلات">ست زیورآلات</a></li>
+        <li><a href="#" class="fa" data-en="Tasbih" data-fa="تسبیح">تسبیح</a></li>
+        <li><a href="#" class="fa" data-en="New Arrivals" data-fa="محصولات جدید">محصولات جدید</a></li>
+        <li><a href="#" class="fa" data-en="Sale" data-fa="تخفیف">تخفیف</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4 data-en="Info" data-fa="اطلاعات">اطلاعات</h4>
+      <ul>
+        <li><a href="#" class="fa" data-en="About Us" data-fa="درباره ما">درباره ما</a></li>
+        <li><a href="#" class="fa" data-en="Our Story" data-fa="داستان ما">داستان ما</a></li>
+        <li><a href="#" class="fa" data-en="Authenticity" data-fa="اصالت">اصالت</a></li>
+        <li><a href="#" class="fa" data-en="FAQ" data-fa="سوالات متداول">سوالات متداول</a></li>
+        <li><a href="#" class="fa" data-en="Terms & Conditions" data-fa="قوانین و شرایط">قوانین و شرایط</a></li>
+        <li><a href="#" class="fa" data-en="Privacy Policy" data-fa="حریم خصوصی">حریم خصوصی</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4 data-en="Support" data-fa="پشتیبانی">پشتیبانی</h4>
+      <ul>
+        <li><a href="#" class="fa" data-en="Contact Us" data-fa="تماس با ما">تماس با ما</a></li>
+        <li><a href="#" class="fa" data-en="Track Order" data-fa="پیگیری سفارش">پیگیری سفارش</a></li>
+        <li><a href="#" class="fa" data-en="Returns Policy" data-fa="سیاست برگشت">سیاست برگشت</a></li>
+        <li><a href="#" class="fa" data-en="Shipping Info" data-fa="اطلاعات ارسال">اطلاعات ارسال</a></li>
+        <li><a href="#" class="fa" data-en="Care Guide" data-fa="راهنمای مراقبت">راهنمای مراقبت</a></li>
+      </ul>
+      <div style="margin-top:25px; padding:15px; border:1px solid var(--border);">
+        <p style="font-size:11px; color:var(--text-muted); font-family:'Cinzel',serif; letter-spacing:1px; margin-bottom:8px;" data-en="WHATSAPP" data-fa="واتساپ">واتساپ</p>
+        <p style="font-size:14px; color:var(--gold); font-family:'Cinzel',serif;">+93 7XX XXX XXXX</p>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy" data-en="© 2025 Badakhshan Lajaward. All rights reserved." data-fa="© ۱۴۰۴ لاجورد بدخشان. تمام حقوق محفوظ است.">© ۱۴۰۴ لاجورد بدخشان. تمام حقوق محفوظ است.</p>
+    <div class="footer-made">
+      <span data-en="Made with" data-fa="ساخته‌شده با">ساخته‌شده با</span>
+      <span style="color:var(--gold)">♥</span>
+      <span data-en="for Badakhshan" data-fa="برای بدخشان">برای بدخشان</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Cart Sidebar -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <h3 data-en="Shopping Cart" data-fa="سبد خرید">سبد خرید</h3>
+    <button class="cart-close" onclick="closeCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="cart-empty">
+      <div class="cart-empty-icon">
+        <svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+      </div>
+      <p data-en="Your cart is empty" data-fa="سبد خرید شما خالی است">سبد خرید شما خالی است</p>
+    </div>
+  </div>
+  <div class="cart-footer">
+    <div class="cart-total">
+      <span data-en="TOTAL" data-fa="مجموع">مجموع</span>
+      <span class="cart-total-price" id="cartTotal">$0</span>
+    </div>
+    <button class="checkout-btn" data-en="PROCEED TO CHECKOUT" data-fa="ادامه خرید">ادامه خرید</button>
+    <button class="btn-outline" style="width:100%; text-align:center" onclick="closeCart()" data-en="Continue Shopping" data-fa="ادامه خرید">ادامه خرید</button>
+  </div>
+</div>
+
+<!-- Quick View Modal -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal-box" id="modalBox">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-img" id="modalImg"></div>
+    <div class="modal-info" id="modalInfo"></div>
+  </div>
+</div>
+
+<script>
+// ─── DATA ───
+const products = [
+  { id:1, nameEn:"Royal Lapis Ring", nameFa:"انگشتر لاجوردی سلطنتی", price:180, oldPrice:220, cat:"women", badge:"New", stars:5, descEn:"18K gold-plated setting with Grade A Badakhshan lapis. Hand-polished to reveal deep royal blue with natural pyrite veins.", descFa:"تنظیم آبکاری طلای ۱۸ عیار با لاجورد درجه A بدخشان. دست‌صیقل‌داده‌شده برای نمایش آبی سلطنتی عمیق با رگه‌های طبیعی پیریت.", material:"Lapis Lazuli + 18K Gold Plated", weight:"8g", size:"16-21mm adjustable", color:"Royal Blue + Gold" },
+  { id:2, nameEn:"Empress Necklace", nameFa:"گردنبند ملکه", price:320, oldPrice:null, cat:"women", badge:"Bestseller", stars:5, descEn:"Statement pendant featuring a naturally shaped lapis lazuli centerpiece on a 18K gold vermeil chain.", descFa:"گردنبند شاخص با سنگ لاجورد شکل‌دهی‌شده طبیعی بر روی زنجیر ورمیل طلای ۱۸ عیار.", material:"Lapis Lazuli + Gold Vermeil", weight:"12g", size:"45cm chain", color:"Deep Blue + Gold" },
+  { id:3, nameEn:"Heritage Men's Ring", nameFa:"انگشتر مردانه میراث", price:240, oldPrice:290, cat:"men", badge:"Sale", stars:4, descEn:"Bold signet-style ring with a large oval lapis stone, hand-engraved silver setting. A statement of heritage and strength.", descFa:"انگشتر دقاق با سنگ لاجورد بیضی بزرگ، تنظیم نقره دست‌حکاکی‌شده. نشانه‌ای از میراث و قدرت.", material:"Lapis Lazuli + Sterling Silver", weight:"15g", size:"7-12 US", color:"Midnight Blue + Silver" },
+  { id:4, nameEn:"Celestial Earrings", nameFa:"گوشواره آسمانی", price:145, oldPrice:null, cat:"women", badge:"", stars:5, descEn:"Dangling earrings with graduated lapis teardrops, each stone hand-selected for uniform color and brilliance.", descFa:"گوشواره‌های آویز با قطرات لاجورد متدرج، هر سنگ برای رنگ و درخشش یکنواخت دست‌انتخاب‌شده.", material:"Lapis Lazuli + Gold Fill", weight:"5g per pair", size:"4.5cm drop", color:"Blue + Gold" },
+  { id:5, nameEn:"Tasbih Al-Nur", nameFa:"تسبیح النور", price:290, oldPrice:350, cat:"tasbih", badge:"Limited", stars:5, descEn:"99-bead lapis lazuli tasbih with hand-knotted silk cord and gold-plated separators. Museum quality.", descFa:"تسبیح ۹۹ دانه لاجوردی با بند ابریشم دست‌گره‌زده و جداکننده‌های آبکاری طلا. کیفیت موزه‌ای.", material:"Lapis Lazuli + Silk + Gold", weight:"180g", size:"8mm beads", color:"Royal Blue" },
+  { id:6, nameEn:"Harmony Set", nameFa:"ست هارمونی", price:580, oldPrice:700, cat:"sets", badge:"New", stars:5, descEn:"Complete 4-piece set: ring, necklace, bracelet, and earrings in matching Badakhshan lapis with gold accents.", descFa:"ست کامل ۴ تکه: انگشتر، گردنبند، دستبند و گوشواره در لاجورد بدخشان با تزئینات طلایی.", material:"Lapis Lazuli + 18K Gold", weight:"35g total", size:"Adjustable", color:"Royal Blue + Gold" },
+  { id:7, nameEn:"Azure Bracelet", nameFa:"دستبند آبی", price:165, oldPrice:null, cat:"women", badge:"", stars:4, descEn:"Delicate tennis-style bracelet with 12 matched lapis rounds bezel-set in gold-plated sterling silver.", descFa:"دستبند ظریف تنیسی با ۱۲ گرد لاجورد هماهنگ در نقره استرلینگ آبکاری طلا.", material:"Lapis + Gold Plated Silver", weight:"9g", size:"17-19cm", color:"Blue + Gold" },
+  { id:8, nameEn:"Sultan's Tasbih", nameFa:"تسبیح السلطان", price:420, oldPrice:500, cat:"tasbih", badge:"Limited", stars:5, descEn:"33-bead prestige tasbih with oversized 12mm lapis beads, natural pyrite inclusions visible, with silver tassel.", descFa:"تسبیح ۳۳ دانه با مهره‌های لاجورد ۱۲ میلیمتری بزرگ، رگه‌های طبیعی پیریت قابل مشاهده، با منگوله نقره.", material:"Grade AAA Lapis + Silver", weight:"220g", size:"12mm beads", color:"Deep Royal Blue" },
+];
+
+// ─── STATE ───
+let cart = [];
+let currentLang = 'fa';
+let currentFilter = 'all';
+let wishlist = new Set();
+
+// ─── CURSOR ───
+const cursor = document.getElementById('cursor');
+const cursorRing = document.getElementById('cursorRing');
+document.addEventListener('mousemove', e => {
+  cursor.style.left = e.clientX + 'px';
+  cursor.style.top = e.clientY + 'px';
+  setTimeout(() => {
+    cursorRing.style.left = e.clientX + 'px';
+    cursorRing.style.top = e.clientY + 'px';
+  }, 80);
+});
+document.querySelectorAll('a, button, .product-card, .cat-card').forEach(el => {
+  el.addEventListener('mouseenter', () => {
+    cursor.style.width = '20px'; cursor.style.height = '20px';
+    cursorRing.style.width = '56px'; cursorRing.style.height = '56px';
+  });
+  el.addEventListener('mouseleave', () => {
+    cursor.style.width = '12px'; cursor.style.height = '12px';
+    cursorRing.style.width = '36px'; cursorRing.style.height = '36px';
+  });
+});
+
+// ─── NAVBAR ───
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 80);
+});
+
+// ─── SCROLL REVEAL ───
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// ─── LANGUAGE ───
+function toggleLang() {
+  currentLang = currentLang === 'fa' ? 'en' : 'fa';
+  const isEn = currentLang === 'en';
+  document.body.classList.toggle('en', isEn);
+  document.documentElement.setAttribute('dir', isEn ? 'ltr' : 'rtl');
+  document.documentElement.setAttribute('lang', currentLang);
+  document.getElementById('langBtn').textContent = isEn ? 'FA' : 'EN';
+  document.getElementById('searchInput').placeholder = isEn ? 'Search...' : 'جستجو...';
+
+  // Update all data-en / data-fa elements
+  document.querySelectorAll('[data-en][data-fa]').forEach(el => {
+    if(el.tagName === 'INPUT') { el.placeholder = el.getAttribute('data-' + currentLang); }
+    else { el.textContent = el.getAttribute('data-' + currentLang); }
+  });
+  renderProducts();
+}
+
+// ─── PRODUCT SVG ICONS ───
+function gemSvg(color1='#2A5298', color2='#0D2044', size=100) {
+  return `<svg width="${size}" height="${size}" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="g${Math.random().toString(36).substr(2,5)}" cx="35%" cy="35%" r="65%">
+        <stop offset="0%" stop-color="${color1}"/>
+        <stop offset="100%" stop-color="${color2}"/>
+      </radialGradient>
+    </defs>
+    <polygon points="50,10 80,30 85,65 65,85 35,85 15,65 20,30" fill="url(#g${Math.random().toString(36).substr(2,5)})"/>
+    <path d="M30,35 Q50,25 70,35" stroke="#C8972E" stroke-width="1.5" fill="none" opacity="0.7"/>
+    <path d="M25,55 Q40,48 55,55" stroke="#E8B84B" stroke-width="1" fill="none" opacity="0.5"/>
+    <circle cx="50" cy="38" r="2.5" fill="#F5D98A" opacity="0.9"/>
+    <circle cx="35" cy="58" r="1.5" fill="#C8972E" opacity="0.6"/>
+    <polygon points="50,10 80,30 85,65 65,85 35,85 15,65 20,30" fill="none" stroke="#3D6FC4" stroke-width="1" opacity="0.5"/>
+  </svg>`;
+}
+
+function ringIcon(size=100) {
+  return `<svg width="${size}" height="${size}" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="50" cy="50" r="30" fill="none" stroke="#C8972E" stroke-width="2"/>
+    <circle cx="50" cy="50" r="20" fill="#1A3A6B" stroke="#2A5298" stroke-width="1.5"/>
+    <ellipse cx="50" cy="28" rx="12" ry="8" fill="#2A5298"/>
+    <ellipse cx="50" cy="28" rx="8" ry="5" fill="#1A3A6B"/>
+    <circle cx="47" cy="26" r="1.5" fill="#6B9BD2" opacity="0.6"/>
+    <path d="M40,28 Q50,22 60,28" stroke="#C8972E" stroke-width="1" fill="none" opacity="0.7"/>
+  </svg>`;
+}
+
+function necklaceIcon(size=100) {
+  return `<svg width="${size}" height="${size}" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <path d="M20,25 Q50,15 80,25 Q85,50 80,70 Q65,85 50,88 Q35,85 20,70 Q15,50 20,25" stroke="#C8972E" stroke-width="1.5" fill="none"/>
+    <circle cx="50" cy="75" r="12" fill="#1A3A6B" stroke="#2A5298" stroke-width="1.5"/>
+    <circle cx="50" cy="75" r="8" fill="#2A5298"/>
+    <circle cx="47" cy="72" r="2" fill="#6B9BD2" opacity="0.5"/>
+    <circle cx="25" cy="30" r="3" fill="#1A3A6B" stroke="#C8972E" stroke-width="0.8"/>
+    <circle cx="40" cy="22" r="3" fill="#1A3A6B" stroke="#C8972E" stroke-width="0.8"/>
+    <circle cx="60" cy="22" r="3" fill="#1A3A6B" stroke="#C8972E" stroke-width="0.8"/>
+    <circle cx="75" cy="30" r="3" fill="#1A3A6B" stroke="#C8972E" stroke-width="0.8"/>
+  </svg>`;
+}
+
+function tasbishIcon(size=100) {
+  return `<svg width="${size}" height="${size}" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <path d="M50,20 Q72,28 78,50 Q72,72 50,78 Q28,72 22,50 Q28,28 50,20" stroke="#C8972E" stroke-width="1" fill="none" opacity="0.4"/>
+    <circle cx="50" cy="20" r="7" fill="#1A3A6B" stroke="#C8972E" stroke-width="1"/>
+    <circle cx="73" cy="30" r="6" fill="#1A3A6B" stroke="#C8972E" stroke-width="1"/>
+    <circle cx="80" cy="50" r="6" fill="#1A3A6B" stroke="#C8972E" stroke-width="1"/>
+    <circle cx="70" cy="70" r="6" fill="#1A3A6B" stroke="#C8972E" stroke-width="1"/>
+    <circle cx="50" cy="78" r="6" fill="#1A3A6B" stroke="#C8972E" stroke-width="1"/>
+    <circle cx="30" cy="70" r="6" fill="#1A3A6B" stroke="#C8972E" stroke-width="1"/>
+    <circle cx="20" cy="50" r="6" fill="#1A3A6B" stroke="#C8972E" stroke-width="1"/>
+    <circle cx="27" cy="30" r="6" fill="#1A3A6B" stroke="#C8972E" stroke-width="1"/>
+    <line x1="50" y1="13" x2="50" y2="5" stroke="#C8972E" stroke-width="1.5"/>
+    <circle cx="50" cy="4" r="3" fill="#C8972E"/>
+  </svg>`;
+}
+
+function setIcon(size=100) {
+  return `<svg width="${size}" height="${size}" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="50" cy="50" r="18" fill="none" stroke="#C8972E" stroke-width="1.5"/>
+    <circle cx="50" cy="50" r="10" fill="#1A3A6B" stroke="#2A5298" stroke-width="1"/>
+    <circle cx="22" cy="25" r="8" fill="#1E3A6E" stroke="#C8972E" stroke-width="1"/>
+    <circle cx="78" cy="25" r="8" fill="#1E3A6E" stroke="#C8972E" stroke-width="1"/>
+    <path d="M28,30 Q40,35 44,42" stroke="#C8972E" stroke-width="0.8" fill="none" opacity="0.5"/>
+    <path d="M72,30 Q60,35 56,42" stroke="#C8972E" stroke-width="0.8" fill="none" opacity="0.5"/>
+  </svg>`;
+}
+
+function braceIcon(size=100) {
+  return `<svg width="${size}" height="${size}" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <path d="M15,50 Q15,20 50,20 Q85,20 85,50 Q85,80 50,80 Q15,80 15,50" fill="none" stroke="#C8972E" stroke-width="2"/>
+    <circle cx="50" cy="20" r="5" fill="#1A3A6B" stroke="#C8972E" stroke-width="1"/>
+    <circle cx="73" cy="28" r="5" fill="#1A3A6B" stroke="#C8972E" stroke-width="1"/>
+    <circle cx="85" cy="50" r="5" fill="#1A3A6B" stroke="#C8972E" stroke-width="1"/>
+    <circle cx="73" cy="72" r="5" fill="#1A3A6B" stroke="#C8972E" stroke-width="1"/>
+    <circle cx="50" cy="80" r="5" fill="#1A3A6B" stroke="#C8972E" stroke-width="1"/>
+    <circle cx="27" cy="72" r="5" fill="#1A3A6B" stroke="#C8972E" stroke-width="1"/>
+    <circle cx="15" cy="50" r="5" fill="#1A3A6B" stroke="#C8972E" stroke-width="1"/>
+    <circle cx="27" cy="28" r="5" fill="#1A3A6B" stroke="#C8972E" stroke-width="1"/>
+  </svg>`;
+}
+
+function getIcon(p, size=100) {
+  if(p.cat === 'tasbih') return tasbishIcon(size);
+  if(p.cat === 'sets') return setIcon(size);
+  if(p.id === 1 || p.id === 3) return ringIcon(size);
+  if(p.id === 2) return necklaceIcon(size);
+  if(p.id === 7) return braceIcon(size);
+  return gemSvg('#2A5298','#0D2044',size);
+}
+
+// ─── RENDER PRODUCTS ───
+function renderProducts() {
+  const grid = document.getElementById('productsGrid');
+  const filtered = currentFilter === 'all' ? products : products.filter(p => p.cat === currentFilter);
+  const n = currentLang;
+  grid.innerHTML = filtered.map(p => `
+    <div class="product-card" data-id="${p.id}">
+      <div class="product-img">
+        <div class="product-gem">${getIcon(p)}</div>
+        ${p.badge ? `<div class="product-badge">${p.badge}</div>` : ''}
+        <div class="product-overlay">
+          <button class="overlay-btn" onclick="openModal(${p.id})" title="Quick View">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+          <button class="overlay-btn" onclick="addToCart(${p.id})" title="Add to Cart">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+          </button>
+          <button class="overlay-btn wishlist-btn ${wishlist.has(p.id)?'active':''}" onclick="toggleWishlist(${p.id})" title="Wishlist">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="${wishlist.has(p.id)?'#ee0055':'none'}" stroke="${wishlist.has(p.id)?'#ee0055':'currentColor'}" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="product-info">
+        <div class="product-name-en">${n==='fa'?'':p.nameEn}</div>
+        <div class="product-name-fa" style="font-size:${n==='fa'?'13px':'11px'};color:${n==='fa'?'var(--white)':'var(--text-muted)'}">${n==='fa'?p.nameFa:p.nameEn}</div>
+        <div class="product-price-row">
+          <div class="product-price">
+            ${p.oldPrice?`<span class="old">$${p.oldPrice}</span>`:''}$${p.price}
+          </div>
+          <div class="product-stars">${'★'.repeat(p.stars)}</div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function filterProducts(cat) {
+  currentFilter = cat;
+  document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+  event && event.target && event.target.classList && event.target.classList.add('active');
+  renderProducts();
+  document.getElementById('products').scrollIntoView({behavior:'smooth'});
+}
+
+// ─── CART ───
+function openCart() {
+  document.getElementById('cartOverlay').classList.add('open');
+  document.getElementById('cartSidebar').classList.add('open');
+  renderCart();
+}
+function closeCart() {
+  document.getElementById('cartOverlay').classList.remove('open');
+  document.getElementById('cartSidebar').classList.remove('open');
+}
+function addToCart(id) {
+  const p = products.find(x => x.id === id);
+  const existing = cart.find(x => x.id === id);
+  if(existing) existing.qty++;
+  else cart.push({...p, qty:1});
+  updateCartCount();
+  renderCart();
+  openCart();
+}
+function removeFromCart(id) {
+  cart = cart.filter(x => x.id !== id);
+  updateCartCount();
+  renderCart();
+}
+function updateCartCount() {
+  const total = cart.reduce((s,x) => s + x.qty, 0);
+  document.getElementById('cartCount').textContent = total;
+}
+function renderCart() {
+  const el = document.getElementById('cartItems');
+  const isEn = currentLang === 'en';
+  if(!cart.length) {
+    el.innerHTML = `<div class="cart-empty"><div class="cart-empty-icon"><svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg></div><p>${isEn?'Your cart is empty':'سبد خرید شما خالی است'}</p></div>`;
+    document.getElementById('cartTotal').textContent = '$0';
+    return;
+  }
+  const total = cart.reduce((s,x) => s + x.price * x.qty, 0);
+  el.innerHTML = cart.map(p => `
+    <div class="cart-item">
+      <div class="cart-item-img">${getIcon(p,40)}</div>
+      <div class="cart-item-info">
+        <div class="cart-item-name">${isEn?p.nameEn:p.nameFa}</div>
+        <div class="cart-item-sub">Qty: ${p.qty}</div>
+        <div class="cart-item-price">$${p.price * p.qty}</div>
+      </div>
+      <button class="cart-item-remove" onclick="removeFromCart(${p.id})">✕</button>
+    </div>
+  `).join('');
+  document.getElementById('cartTotal').textContent = '$' + total;
+}
+
+// ─── WISHLIST ───
+function toggleWishlist(id) {
+  if(wishlist.has(id)) wishlist.delete(id);
+  else wishlist.add(id);
+  renderProducts();
+}
+
+// ─── MODAL ───
+function openModal(id) {
+  const p = products.find(x => x.id === id);
+  const isEn = currentLang === 'en';
+  document.getElementById('modalImg').innerHTML = getIcon(p, 200);
+  document.getElementById('modalInfo').innerHTML = `
+    <div class="modal-cat">${p.cat.toUpperCase()}</div>
+    <h2 class="modal-title">${isEn?p.nameEn:p.nameFa}</h2>
+    ${isEn?'':`<p class="modal-title-fa">${p.nameEn}</p>`}
+    <div class="modal-price">$${p.price}${p.oldPrice?` <span style="font-size:14px;text-decoration:line-through;color:var(--text-muted);margin-right:10px">$${p.oldPrice}</span>`:''}</div>
+    <p class="modal-desc${isEn?'':' fa'}">${isEn?p.descEn:p.descFa}</p>
+    <div class="modal-attrs">
+      <div class="modal-attr"><span class="label">${isEn?'Material':'متریال'}</span><span class="val">${p.material}</span></div>
+      <div class="modal-attr"><span class="label">${isEn?'Weight':'وزن'}</span><span class="val">${p.weight}</span></div>
+      <div class="modal-attr"><span class="label">${isEn?'Size':'سایز'}</span><span class="val">${p.size}</span></div>
+      <div class="modal-attr"><span class="label">${isEn?'Color':'رنگ'}</span><span class="val">${p.color}</span></div>
+    </div>
+    <button class="modal-add" onclick="addToCart(${p.id});closeModal()">${isEn?'ADD TO CART':'افزودن به سبد خرید'}</button>
+  `;
+  document.getElementById('modalOverlay').classList.add('open');
+}
+function closeModal(e) {
+  if(!e || e.target === document.getElementById('modalOverlay') || e.target.classList.contains('modal-close')) {
+    document.getElementById('modalOverlay').classList.remove('open');
+  }
+}
+
+// ─── NEWSLETTER ───
+function subscribeNL() {
+  const email = document.getElementById('nlEmail').value;
+  const msg = document.getElementById('nlMsg');
+  const isEn = currentLang === 'en';
+  if(!email || !email.includes('@')) {
+    msg.textContent = isEn ? 'Please enter a valid email.' : 'لطفاً یک ایمیل معتبر وارد کنید.';
+    msg.style.color = '#e05';
+    return;
+  }
+  msg.textContent = isEn ? '✓ Thank you! You are now subscribed.' : '✓ متشکریم! عضویت شما ثبت شد.';
+  msg.style.color = 'var(--gold)';
+  document.getElementById('nlEmail').value = '';
+}
+
+// ─── SEARCH ───
+document.getElementById('searchInput').addEventListener('input', function() {
+  const q = this.value.toLowerCase();
+  if(!q) { currentFilter = 'all'; renderProducts(); return; }
+  const grid = document.getElementById('productsGrid');
+  const filtered = products.filter(p => p.nameEn.toLowerCase().includes(q) || p.nameFa.includes(q));
+  const n = currentLang;
+  grid.innerHTML = filtered.map(p => `
+    <div class="product-card" data-id="${p.id}">
+      <div class="product-img">
+        <div class="product-gem">${getIcon(p)}</div>
+        ${p.badge?`<div class="product-badge">${p.badge}`:''}
+        <div class="product-overlay">
+          <button class="overlay-btn" onclick="openModal(${p.id})">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+          <button class="overlay-btn" onclick="addToCart(${p.id})">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="product-info">
+        <div class="product-name-fa" style="font-size:${n==='fa'?'13px':'11px'};color:${n==='fa'?'var(--white)':'var(--text-muted)'}">${n==='fa'?p.nameFa:p.nameEn}</div>
+        <div class="product-price-row">
+          <div class="product-price">$${p.price}</div>
+          <div class="product-stars">${'★'.repeat(p.stars)}</div>
+        </div>
+      </div>
+    </div>
+  `).join('') || `<div style="grid-column:1/-1;text-align:center;padding:60px;color:var(--text-muted);font-family:'Cinzel',serif;letter-spacing:2px">${currentLang==='fa'?'نتیجه‌ای یافت نشد':'No results found'}</div>`;
+});
+
+function scrollToTop() { window.scrollTo({top:0,behavior:'smooth'}); }
+
+// ─── INIT ───
+renderProducts();
+</script>
+</body>
+</html>
