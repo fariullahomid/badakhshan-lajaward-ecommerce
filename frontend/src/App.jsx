@@ -1,701 +1,561 @@
-import { useState, useEffect, useMemo, useRef } from 'react'
+import { useState, useEffect, useMemo } from 'react'
 import { useLocation } from 'react-router-dom'
+import { AuthProvider, useAuth } from './context/AuthContext'
 import './App.css'
 import AdminDashboard from './components/AdminDashboard'
+import Auth from './components/Auth'
+import Checkout from './components/Checkout'
+import { motion, AnimatePresence } from 'framer-motion'
+import { apiFetchProducts } from './api/client'
 
-const FALLBACK_PRODUCTS = [
-  { id: '1', nameFa: 'انگشتر لاجورد سلطنتی', nameEn: 'Royal Lapis Ring', category: 'women', price: 185, oldPrice: 220, rating: 5, badgeFa: 'پرفروش', badgeEn: 'BESTSELLER', descFa: 'انگشتر نقره با سنگ لاجورد درجه A از معادن سار-ای-سنگ، طرح دست‌تراش فیروزه‌ای', descEn: 'Sterling silver ring with Grade A lapis from Sar-e-Sang mines, hand-carved turquoise motif' },
-  { id: '2', nameFa: 'گردنبند لاجورد افغان', nameEn: 'Afghan Lapis Necklace', category: 'women', price: 340, oldPrice: null, rating: 5, badgeFa: 'جدید', badgeEn: 'NEW', descFa: 'گردنبند طلا ۱۸ عیار با لاجورد اصیل بدخشان و زنجیر بافت دستی', descEn: '18K gold necklace with authentic Badakhshan lapis and hand-woven chain' },
-  { id: '3', nameFa: 'دستبند لاجورد و نقره', nameEn: 'Lapis & Silver Bracelet', category: 'women', price: 145, oldPrice: 175, rating: 4, badgeFa: null, badgeEn: null, descFa: 'دستبند نقره با مهره‌های لاجورد طبیعی و قفل مگنتی استیل', descEn: 'Silver bracelet with natural lapis beads and stainless steel magnetic clasp' },
-  { id: '4', nameFa: 'انگشتر مردانه لاجورد', nameEn: "Men's Lapis Ring", category: 'men', price: 210, oldPrice: null, rating: 5, badgeFa: 'پرفروش', badgeEn: 'BESTSELLER', descFa: 'انگشتر مردانه نقره با لاجورد درشت و حکاکی خطاطی', descEn: "Men's silver ring with bold lapis stone and calligraphic engraving" },
-  { id: '5', nameFa: 'تسبیح لاجورد ۳۳ مهره', nameEn: '33-Bead Lapis Tasbih', category: 'tasbih', price: 125, oldPrice: null, rating: 5, badgeFa: 'اصیل', badgeEn: 'AUTHENTIC', descFa: 'تسبیح ۳۳ مهره لاجورد طبیعی با استرکاک نقره‌کوب', descEn: '33-bead natural lapis tasbih with silver-knotted tassel' },
-  { id: '6', nameFa: 'ست گوشواره و گردنبند', nameEn: 'Earring & Necklace Set', category: 'sets', price: 450, oldPrice: 520, rating: 5, badgeFa: 'تخفیف', badgeEn: 'SALE', descFa: 'ست کامل گوشواره و گردنبند لاجورد با جعبه چوبی گواهی', descEn: 'Complete lapis earring & necklace set with wooden certificate box' },
-  { id: '7', nameFa: 'اکسسوری دکمه سردست', nameEn: 'Lapis Cufflinks', category: 'men', price: 95, oldPrice: null, rating: 4, badgeFa: null, badgeEn: null, descFa: 'دکمه سردست نقره با لاجورد گرد و روکش رودیوم', descEn: 'Silver cufflinks with round lapis and rhodium plating' },
-  { id: '8', nameFa: 'تسبیح ۹۹ مهره لاجورد', nameEn: '99-Bead Lapis Tasbih', category: 'tasbih', price: 280, oldPrice: 320, rating: 5, badgeFa: 'مجلل', badgeEn: 'LUXURY', descFa: 'تسبیح ۹۹ مهره لاجورد درجه A با جعبه مخمل و گواهی', descEn: 'Grade A 99-bead lapis tasbih with velvet box and certificate' },
-  { id: '9', nameFa: 'انگشتر طلا و لاجورد', nameEn: 'Gold & Lapis Ring', category: 'women', price: 395, oldPrice: null, rating: 5, badgeFa: 'لوکس', badgeEn: 'LUXURY', descFa: 'انگشتر طلا ۱۸ عیار با لاجورد بیضی و هاله الماس micro-pave', descEn: '18K gold ring with oval lapis and diamond micro-pave halo' },
-  { id: '10', nameFa: 'ست تسبیح و انگشتر', nameEn: 'Tasbih & Ring Set', category: 'sets', price: 320, oldPrice: 380, rating: 4, badgeFa: 'هدایا', badgeEn: 'GIFT', descFa: 'ست هدیه تسبیح ۳۳ مهره و انگشتر لاجورد در جعبه چرم', descEn: 'Gift set of 33-bead tasbih and lapis ring in leather box' },
-  { id: '11', nameFa: 'گوشواره لاجورد اشکی', nameEn: 'Teardrop Lapis Earrings', category: 'women', price: 160, oldPrice: null, rating: 4, badgeFa: null, badgeEn: null, descFa: 'گوشواره نقره با لاجورد اشکی و قلاب طلا', descEn: 'Silver earrings with teardrop lapis and gold hooks' },
-  { id: '12', nameFa: 'تسبیح تزئینی ۶۶ مهره', nameEn: '66-Bead Decorative Tasbih', category: 'tasbih', price: 195, oldPrice: null, rating: 5, badgeFa: null, badgeEn: null, descFa: 'تسبیح ۶۶ مهره لاجورد با مهره‌های طلایی جداکننده', descEn: '66-bead lapis tasbih with gold separator beads' },
-];
+
+const gems = [
+  { id: 'lapis', name: 'Lapis Lazuli', nameFa: 'لاجورد', color: '#1E3A6E', icon: '💎' },
+  { id: 'ruby', name: 'Ruby', nameFa: 'یاقوت', color: '#8B0000', icon: '🔴' },
+  { id: 'emerald', name: 'Emerald', nameFa: 'زمرد', color: '#50C878', icon: '🟢' },
+  { id: 'tourmaline', name: 'Tourmaline', nameFa: 'تورمالین', color: '#FF69B4', icon: '🔮' },
+]
 
 function App() {
-  const [lang, setLang] = useState('fa');
-  const [cart, setCart] = useState([]);
-  const [cartOpen, setCartOpen] = useState(false);
-  const [modalOpen, setModalOpen] = useState(false);
-  const [modalProduct, setModalProduct] = useState(null);
-  const [activeFilter, setActiveFilter] = useState('all');
-  const [searchQuery, setSearchQuery] = useState('');
-  const [wishlist, setWishlist] = useState(new Set());
-  const [navScrolled, setNavScrolled] = useState(false);
-  const [nlMsg, setNlMsg] = useState('');
-  const [products, setProducts] = useState([]);
-  const [productsLoading, setProductsLoading] = useState(true);
-  const cursorRef = useRef(null);
-  const cursorRingRef = useRef(null);
-  const location = useLocation();
+  return (
+    <AuthProvider>
+      <AppContent />
+    </AuthProvider>
+  )
+}
 
-  const t = (fa, en) => lang === 'en' ? en : fa;
+function AppContent() {
+  const { user } = useAuth()
+  const location = useLocation()
+  const [lang, setLang] = useState('fa')
+  const [cart, setCart] = useState([])
+  const [cartOpen, setCartOpen] = useState(false)
+  const [modalOpen, setModalOpen] = useState(false)
+  const [modalProduct, setModalProduct] = useState(null)
+  const [activeFilter, setActiveFilter] = useState('all')
+  const [activeTab, setActiveTab] = useState('home')
+  const [menuOpen, setMenuOpen] = useState(false)
+  const [authModal, setAuthModal] = useState({ open: false, role: 'customer' })
+  const [checkoutOpen, setCheckoutOpen] = useState(false)
+  const [products, setProducts] = useState([])
+  const [productsLoading, setProductsLoading] = useState(true)
 
-  const scrollToTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
-  const toggleLang = () => setLang(prev => prev === 'fa' ? 'en' : 'fa');
-  const openCart = () => setCartOpen(true);
-  const closeCart = () => setCartOpen(false);
+  useEffect(() => {
+    let cancelled = false
+    ;(async () => {
+      try {
+        setProductsLoading(true)
+        const list = await apiFetchProducts()
+        // normalize backend response: { _id, ... } -> { id, ... }
+        if (cancelled) return
+        setProducts(
+          Array.isArray(list)
+            ? list.map((p) => ({ id: p._id, ...p }))
+            : []
+        )
+      } catch {
+        if (!cancelled) setProducts([])
+      } finally {
+        if (!cancelled) setProductsLoading(false)
+      }
+    })()
+    return () => {
+      cancelled = true
+    }
+  }, [])
+
+  const t = (fa, en) => lang === 'en' ? en : fa
+  const scrollTo = (id) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
 
   const addToCart = (product) => {
     setCart(prev => {
-      const existing = prev.find(item => item.id === product.id);
-      if (existing) return prev.map(item => item.id === product.id ? { ...item, qty: item.qty + 1 } : item);
-      return [...prev, { ...product, qty: 1 }];
-    });
-    setCartOpen(true);
-  };
+      const exist = prev.find(i => i.id === product.id)
+      if (exist) return prev.map(i => i.id === product.id ? { ...i, qty: i.qty + 1 } : i)
+      return [...prev, { ...product, qty: 1 }]
+    })
+    setCartOpen(true)
+  }
 
-  const removeFromCart = (id) => setCart(prev => prev.filter(item => item.id !== id));
-  const updateQty = (id, delta) => setCart(prev => prev.map(item => {
-    if (item.id !== id) return item;
-    return { ...item, qty: Math.max(1, item.qty + delta) };
-  }));
-
-  const filterProducts = (cat) => {
-    setActiveFilter(cat);
-    document.getElementById('products')?.scrollIntoView({ behavior: 'smooth' });
-  };
-
-  const openModal = (product) => { setModalProduct(product); setModalOpen(true); };
-  const closeModal = () => { setModalOpen(false); setModalProduct(null); };
-
-  const toggleWishlist = (id) => {
-    setWishlist(prev => {
-      const next = new Set(prev);
-      if (next.has(id)) next.delete(id); else next.add(id);
-      return next;
-    });
-  };
-
-  const subscribeNL = () => {
-    const email = document.getElementById('nlEmail')?.value;
-    if (email && email.includes('@')) {
-      setNlMsg(t('با تشکر! شما مشترک شدید.', 'Thank you! You are subscribed.'));
-      document.getElementById('nlEmail').value = '';
-      setTimeout(() => setNlMsg(''), 3000);
-    } else {
-      setNlMsg(t('لطفاً ایمیل معتبر وارد کنید.', 'Please enter a valid email.'));
-    }
-  };
-
-  useEffect(() => {
-    document.body.classList.toggle('en', lang === 'en');
-    document.querySelectorAll('[data-en][data-fa]').forEach(el => {
-      el.textContent = lang === 'en' ? el.dataset.en : el.dataset.fa;
-    });
-  }, [lang]);
-
-  useEffect(() => {
-    const onScroll = () => setNavScrolled(window.scrollY > 50);
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
-    }, { threshold: 0.1 });
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-    return () => observer.disconnect();
-  }, []);
-
-  useEffect(() => {
-    const onMouseMove = (e) => {
-      if (cursorRef.current) { cursorRef.current.style.left = e.clientX + 'px'; cursorRef.current.style.top = e.clientY + 'px'; }
-      if (cursorRingRef.current) { cursorRingRef.current.style.left = e.clientX + 'px'; cursorRingRef.current.style.top = e.clientY + 'px'; }
-    };
-    window.addEventListener('mousemove', onMouseMove);
-    return () => window.removeEventListener('mousemove', onMouseMove);
-  }, []);
-
-  useEffect(() => {
-    setProductsLoading(true);
-    fetch('/api/products')
-      .then(res => res.json())
-      .then(data => {
-        const mapped = (Array.isArray(data) ? data : []).map(p => ({ ...p, id: p._id }));
-        setProducts(mapped);
-      })
-      .catch(() => setProducts(FALLBACK_PRODUCTS))
-      .finally(() => setProductsLoading(false));
-  }, []);
+  const removeFromCart = (id) => setCart(prev => prev.filter(i => i.id !== id))
+  const updateQty = (id, delta) => setCart(prev => prev.map(i => i.id === id ? { ...i, qty: Math.max(1, i.qty + delta) } : i))
 
   const filteredProducts = useMemo(() => {
-    let list = products;
-    if (activeFilter !== 'all') list = list.filter(p => p.category === activeFilter);
-    if (searchQuery.trim()) {
-      const q = searchQuery.toLowerCase();
-      list = list.filter(p => p.nameEn.toLowerCase().includes(q) || p.nameFa.includes(q) || p.descFa.includes(q) || p.descEn.toLowerCase().includes(q));
+    let list = products
+    if (activeFilter !== 'all') list = list.filter(p => p.category === activeFilter)
+    return list
+  }, [activeFilter, products])
+
+  const cartTotal = useMemo(() => cart.reduce((s, i) => s + i.price * i.qty, 0), [cart])
+  const cartCount = useMemo(() => cart.reduce((s, i) => s + i.qty, 0), [cart])
+
+  const handleCheckout = () => {
+    if (!user) { setAuthModal({ open: true, role: 'customer' }); return }
+    setCheckoutOpen(true)
+  }
+
+  const handleCheckoutComplete = () => {
+    setCheckoutOpen(false)
+    setCart([])
+    setCartOpen(false)
+  }
+
+  if (location.pathname.startsWith('/seller')) {
+    if (!user || user.role !== 'seller') {
+      return (
+        <div className="locked-screen">
+          <div className="locked-content">
+            <h1>Lajaward</h1>
+            <p>{t('فروشگاه لوکس لاجورد بدخشان', 'Badakhshan Lapis Luxury')}</p>
+            <p className=" locked-sub">{t('دسترسیRestricted فقط برای فروشندگان', 'Seller Access Only')}</p>
+            <button className="btn-gold" onClick={() => setAuthModal({ open: true, role: 'seller' })}>
+              {t('ورود فروشنده', 'Seller Login')}
+            </button>
+          </div>
+        </div>
+      )
     }
-    return list;
-  }, [activeFilter, searchQuery, products]);
-
-  const cartTotal = useMemo(() => cart.reduce((sum, item) => sum + item.price * item.qty, 0), [cart]);
-  const cartCount = useMemo(() => cart.reduce((sum, item) => sum + item.qty, 0), [cart]);
-
-  if (location.pathname.startsWith('/admin')) {
-    return <AdminDashboard />;
+    return <AdminDashboard />
   }
 
   return (
-    <>
-{/* <!-- Custom Cursor --> */}
-<div className="cursor" id="cursor" ref={cursorRef}></div>
-<div className="cursor-ring" id="cursorRing" ref={cursorRingRef}></div>
+    <div className={`app ${lang}`}>
+      <AnimatePresence>
+        {cartOpen && <div className="cart-overlay" onClick={() => setCartOpen(false)} />}
+      </AnimatePresence>
+      
+      {/* Navigation */}
+      <nav className={`navbar ${menuOpen ? 'menu-open' : ''}`}>
+        <div className="nav-container">
+          <div className="nav-brand" onClick={() => scrollTo('home')}>
+            <span className="brand-en">LAJAWARD</span>
+            <span className="brand-fa">{t('لاجورد', 'Lajaward')}</span>
+          </div>
+          
+          <div className={`nav-links ${menuOpen ? 'open' : ''}`}>
+            <a onClick={() => { scrollTo('home'); setMenuOpen(false) }}>{t('خانه', 'Home')}</a>
+            <a onClick={() => { scrollTo('collections'); setMenuOpen(false) }}>{t('مجموعه‌ها', 'Collections')}</a>
+            <a onClick={() => { scrollTo('products'); setMenuOpen(false) }}>{t('محصولات', 'Shop')}</a>
+            <a onClick={() => { scrollTo('about'); setMenuOpen(false) }}>{t('درباره ما', 'About')}</a>
+            <a onClick={() => { scrollTo('contact'); setMenuOpen(false) }}>{t('تماس', 'Contact')}</a>
+          </div>
 
-{/* <!-- Navigation --> */}
-<nav id="navbar" className={navScrolled ? 'scrolled' : ''}>
-  <div className="nav-logo" onClick={scrollToTop}>
-    <span className="logo-en">Badakhshan Lajaward</span>
-    <span className="logo-fa">لاجورد بدخشان</span>
-  </div>
-  <ul className="nav-links">
-    <li><a href="#story" data-en="Our Story" data-fa="داستان ما">داستان ما</a></li>
-    <li><a href="#categories" data-en="Collections" data-fa="مجموعه‌ها">مجموعه‌ها</a></li>
-    <li><a href="#products" data-en="Shop" data-fa="فروشگاه">فروشگاه</a></li>
-    <li><a href="#process" data-en="Craftsmanship" data-fa="هنر ساخت">هنر ساخت</a></li>
-    <li><a href="#contact" data-en="Contact" data-fa="تماس">تماس</a></li>
-  </ul>
-  <div className="nav-actions">
-    <div className="search-bar">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-      <input type="text" placeholder={t('جستجو...', 'Search...')} id="searchInput" value={searchQuery} onChange={e => setSearchQuery(e.target.value)} />
-    </div>
-    <button className="lang-toggle" id="langBtn" onClick={toggleLang}>{lang === 'fa' ? 'EN' : 'FA'}</button>
-    <button className="cart-btn" onClick={openCart}>
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
-      <span className="cart-count" id="cartCount">{cartCount}</span>
-    </button>
-  </div>
-</nav>
-
-{/* <!-- Hero Section --> */}
-<section className="hero">
-  <div className="hero-bg"></div>
-  <div className="hero-orb hero-orb-1"></div>
-  <div className="hero-orb hero-orb-2"></div>
-  <div className="hero-orb hero-orb-3"></div>
-
-  <div className="hero-stone">
-    <svg className="stone-svg" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <radialGradient id="lapG" cx="35%" cy="35%" r="65%">
-          <stop offset="0%" stopColor="#4A7EC5"/>
-          <stop offset="30%" stopColor="#1E3A6E"/>
-          <stop offset="60%" stopColor="#0D2044"/>
-          <stop offset="100%" stopColor="#060E1F"/>
-        </radialGradient>
-        <radialGradient id="lapG2" cx="60%" cy="40%" r="50%">
-          <stop offset="0%" stopColor="#6B9BD2" stopOpacity="0.4"/>
-          <stop offset="100%" stopColor="transparent"/>
-        </radialGradient>
-        <radialGradient id="goldVein" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor="#C8972E" stopOpacity="0.8"/>
-          <stop offset="100%" stopColor="#C8972E" stopOpacity="0"/>
-        </radialGradient>
-        <filter id="glow">
-          <feGaussianBlur stdDeviation="8" result="blur"/>
-          <feComposite in="SourceGraphic" in2="blur" operator="over"/>
-        </filter>
-      </defs>
-      {/* <!-- Main stone body - rough lapis shape --> */}
-      <polygon points="200,40 310,90 360,180 340,290 260,355 140,360 70,290 55,175 100,85" fill="url(#lapG)" />
-      <polygon points="200,40 310,90 360,180 340,290 260,355 140,360 70,290 55,175 100,85" fill="url(#lapG2)" />
-      {/* <!-- Gold veins (pyrite) --> */}
-      <path d="M120,120 Q180,95 240,130 Q270,145 300,160" stroke="#C8972E" strokeWidth="1.5" fill="none" opacity="0.6"/>
-      <path d="M90,200 Q130,185 160,210 Q190,230 230,220" stroke="#C8972E" strokeWidth="1" fill="none" opacity="0.4"/>
-      <path d="M170,250 Q210,235 250,260 Q280,275 310,265" stroke="#E8B84B" strokeWidth="1.2" fill="none" opacity="0.5"/>
-      <path d="M140,170 Q165,155 185,175" stroke="#C8972E" strokeWidth="2" fill="none" opacity="0.7"/>
-      {/* <!-- White calcite patches --> */}
-      <ellipse cx="160" cy="150" rx="18" ry="10" fill="white" opacity="0.06" transform="rotate(-20 160 150)"/>
-      <ellipse cx="270" cy="220" rx="12" ry="7" fill="white" opacity="0.05" transform="rotate(15 270 220)"/>
-      {/* <!-- Highlight --> */}
-      <ellipse cx="155" cy="130" rx="50" ry="30" fill="url(#lapG2)" opacity="0.5" transform="rotate(-15 155 130)"/>
-      {/* <!-- Sparkle points --> */}
-      <circle cx="180" cy="125" r="2" fill="#E8B84B" opacity="0.9" filter="url(#glow)"/>
-      <circle cx="260" cy="155" r="1.5" fill="#F5D98A" opacity="0.7"/>
-      <circle cx="150" cy="220" r="1.5" fill="#C8972E" opacity="0.6"/>
-      <circle cx="300" cy="240" r="2" fill="#E8B84B" opacity="0.5"/>
-      {/* <!-- Edge shimmer --> */}
-      <polygon points="200,40 310,90 360,180 340,290 260,355 140,360 70,290 55,175 100,85" fill="none" stroke="#2A5298" strokeWidth="1.5" opacity="0.5"/>
-      <polygon points="200,40 310,90 360,180 340,290 260,355 140,360 70,290 55,175 100,85" fill="none" stroke="#C8972E" strokeWidth="0.5" opacity="0.3"/>
-    </svg>
-  </div>
-
-  <div className="hero-content">
-    <div className="hero-badge">
-      <div className="dot"></div>
-      <span data-en="Authentic · Badakhshan · Afghanistan" data-fa="اصیل · بدخشان · افغانستان">اصیل · بدخشان · افغانستان</span>
-    </div>
-    <h1 className="hero-title-en">Badakhshan<br/>Lajaward</h1>
-    <h2 className="hero-title-fa">هنر لاجورد<br/>از دل بدخشان</h2>
-    <div className="hero-divider"></div>
-    <p className="hero-sub fa" data-en="Rare lapis lazuli from the ancient mines of Badakhshan, Afghanistan — hand-crafted into timeless jewelry that carries centuries of heritage." data-fa="لاجورد نایاب از معادن کهن بدخشان افغانستان — دست‌ساز در قالب زیورآلاتی بی‌زمان که قرن‌ها میراث را در خود دارد.">لاجورد نایاب از معادن کهن بدخشان افغانستان — دست‌ساز در قالب زیورآلاتی بی‌زمان که قرن‌ها میراث را در خود دارد.</p>
-    <div className="hero-actions">
-      <a href="#products" className="btn-primary"><span data-en="Explore Collection" data-fa="کاوش مجموعه">کاوش مجموعه</span></a>
-      <a href="#story" className="btn-outline" data-en="Our Story" data-fa="داستان ما">داستان ما</a>
-    </div>
-  </div>
-
-  <div className="hero-scroll">
-    <span data-en="Scroll" data-fa="اسکرول">اسکرول</span>
-    <div className="scroll-line"></div>
-  </div>
-</section>
-
-{/* <!-- Marquee --> */}
-<div className="marquee-section">
-  <div className="marquee-track" id="marqueeTrack">
-    {/* <!-- Items duplicated for seamless loop --> */}
-    <div className="marquee-item"><span className="gem">◆</span><span data-en="Handcrafted Jewelry" data-fa="زیورآلات دست‌ساز">زیورآلات دست‌ساز</span></div>
-    <div className="marquee-item"><span className="gem">◆</span><span data-en="Authentic Lapis Lazuli" data-fa="لاجورد اصیل">لاجورد اصیل</span></div>
-    <div className="marquee-item"><span className="gem">◆</span><span data-en="Badakhshan Heritage" data-fa="میراث بدخشان">میراث بدخشان</span></div>
-    <div className="marquee-item"><span className="gem">◆</span><span data-en="Luxury Afghan Gems" data-fa="سنگ‌های قیمتی افغانی">سنگ‌های قیمتی افغانی</span></div>
-    <div className="marquee-item"><span className="gem">◆</span><span data-en="Free Worldwide Shipping" data-fa="ارسال رایگان جهانی">ارسال رایگان جهانی</span></div>
-    <div className="marquee-item"><span className="gem">◆</span><span data-en="Certified Authenticity" data-fa="گواهی اصالت">گواهی اصالت</span></div>
-    {/* <!-- Duplicate --> */}
-    <div className="marquee-item"><span className="gem">◆</span><span>زیورآلات دست‌ساز</span></div>
-    <div className="marquee-item"><span className="gem">◆</span><span>لاجورد اصیل</span></div>
-    <div className="marquee-item"><span className="gem">◆</span><span>میراث بدخشان</span></div>
-    <div className="marquee-item"><span className="gem">◆</span><span>سنگ‌های قیمتی افغانی</span></div>
-    <div className="marquee-item"><span className="gem">◆</span><span>ارسال رایگان جهانی</span></div>
-    <div className="marquee-item"><span className="gem">◆</span><span>گواهی اصالت</span></div>
-  </div>
-</div>
-
-{/* <!-- Story Section --> */}
-<section id="story">
-  <div className="story-section reveal">
-    <div className="story-visual">
-      <div className="story-frame">
-        <svg className="story-lapis-art" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <radialGradient id="sg" cx="40%" cy="35%" r="60%">
-              <stop offset="0%" stopColor="#3D6FC4"/>
-              <stop offset="50%" stopColor="#1A3A6B"/>
-              <stop offset="100%" stopColor="#08121F"/>
-            </radialGradient>
-          </defs>
-          <polygon points="150,30 240,75 270,160 240,240 150,270 60,240 30,155 60,70" fill="url(#sg)"/>
-          <path d="M80,100 Q130,80 180,110 Q210,125 235,140" stroke="#C8972E" strokeWidth="2" fill="none" opacity="0.7"/>
-          <path d="M65,165 Q100,150 135,170" stroke="#E8B84B" strokeWidth="1.5" fill="none" opacity="0.5"/>
-          <path d="M130,195 Q170,180 210,200" stroke="#C8972E" strokeWidth="1" fill="none" opacity="0.4"/>
-          <circle cx="150" cy="110" r="3" fill="#F5D98A" opacity="0.9"/>
-          <circle cx="100" cy="155" r="2" fill="#E8B84B" opacity="0.7"/>
-          <circle cx="200" cy="185" r="2.5" fill="#C8972E" opacity="0.8"/>
-          <polygon points="150,30 240,75 270,160 240,240 150,270 60,240 30,155 60,70" fill="none" stroke="#2A5298" strokeWidth="1" opacity="0.4"/>
-        </svg>
-        <div className="story-accent">لاجورد</div>
-      </div>
-    </div>
-    <div className="story-text">
-      <div className="section-label" data-en="Our Heritage" data-fa="میراث ما">میراث ما</div>
-      <h2 className="section-title-fa" data-en="The Soul of Badakhshan" data-fa="روح بدخشان">روح بدخشان</h2>
-      <p className="fa" data-en="For over 6,000 years, the mountains of Badakhshan in northeastern Afghanistan have yielded the world's finest lapis lazuli — the prized blue stone that adorned the golden mask of Tutankhamun and the paintings of the Renaissance masters." data-fa="بیش از ۶۰۰۰ سال است که کوه‌های بدخشان در شمال‌شرق افغانستان، نفیس‌ترین لاجورد جهان را به بشریت هدیه داده‌اند — سنگ آبی ارزشمندی که ماسک طلایی توت‌عنخ‌آمون را آراسته و رنگ‌دانه نقاشی‌های استادان رنسانس بوده است.">بیش از ۶۰۰۰ سال است که کوه‌های بدخشان در شمال‌شرق افغانستان، نفیس‌ترین لاجورد جهان را به بشریت هدیه داده‌اند — سنگ آبی ارزشمندی که ماسک طلایی توت‌عنخ‌آمون را آراسته و رنگ‌دانه نقاشی‌های استادان رنسانس بوده است.</p>
-      <p className="fa" data-en="Each piece in our collection is a bridge between this ancient legacy and the modern world — hand-cut, hand-set, and crafted by master artisans who have inherited their skills across generations." data-fa="هر قطعه از مجموعه ما پلی میان این میراث کهن و دنیای مدرن است — دست‌تراش، دست‌ساز، و توسط استادکارانی که مهارت خود را از نسل‌های پیشین به ارث برده‌اند.">هر قطعه از مجموعه ما پلی میان این میراث کهن و دنیای مدرن است — دست‌تراش، دست‌ساز، و توسط استادکارانی که مهارت خود را از نسل‌های پیشین به ارث برده‌اند.</p>
-      <div className="story-stats">
-        <div className="stat-item">
-          <span className="stat-number">6000+</span>
-          <span className="stat-label" data-fa="سال تاریخ استخراج" data-en="Years of mining history">سال تاریخ استخراج</span>
+          <div className="nav-actions">
+            <button className="lang-btn" onClick={() => setLang(l => l === 'fa' ? 'en' : 'fa')}>
+              {lang === 'fa' ? 'EN' : 'FA'}
+            </button>
+            {!user ? (
+              <button className="login-btn" onClick={() => setAuthModal({ open: true, role: 'customer' })}>
+                {t('ورود', 'Login')}
+              </button>
+            ) : (
+              <span className="user-name">{user.name}</span>
+            )}
+            <button className="cart-btn" onClick={() => setCartOpen(true)}>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+                <path d="M16 10a4 4 0 01-8 0"/>
+              </svg>
+              {cartCount > 0 && <span className="cart-count">{cartCount}</span>}
+            </button>
+            <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)}>
+              <span></span><span></span><span></span>
+            </button>
+          </div>
         </div>
-        <div className="stat-item">
-          <span className="stat-number">100%</span>
-          <span className="stat-label" data-fa="اصیل و دست‌ساز" data-en="Authentic & handcrafted">اصیل و دست‌ساز</span>
+      </nav>
+
+      {/* Hero Section */}
+      <section id="home" className="hero-section">
+        <div className="hero-bg">
+          <div className="hero-gradient"></div>
+          <div className="hero-particles">
+            {[...Array(20)].map((_, i) => (
+              <div key={i} className="particle" style={{ 
+                left: Math.random() * 100 + '%', 
+                top: Math.random() * 100 + '%',
+                animationDelay: Math.random() * 5 + 's',
+                width: Math.random() * 4 + 2 + 'px',
+                height: Math.random() * 4 + 2 + 'px'
+              }}></div>
+            ))}
+          </div>
         </div>
-        <div className="stat-item">
-          <span className="stat-number">500+</span>
-          <span className="stat-label" data-fa="مشتری راضی جهانی" data-en="Satisfied global customers">مشتری راضی جهانی</span>
+        
+        <motion.div 
+          className="hero-content"
+          initial={{ opacity: 0, y: 40 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1, delay: 0.2 }}
+        >
+          <div className="hero-badge">
+            <span className="badge-dot"></span>
+            <span>{t('✨ افغانستان · بدخشان', '✨ Badakhshan · Afghanistan')}</span>
+          </div>
+          
+          <h1 className="hero-title">
+            <span>{t('لاجورد بدخشان', 'Badakhshan')}</span>
+            <span className="accent">{t('لajoazard', 'Lapis')}</span>
+          </h1>
+          
+          <p className="hero-desc">
+            {t('سنگ‌های قیمتی اصیل از معادن کهن بدخشان. دست‌ساز با عشق و هنر.', 
+              'Authentic gems from ancient Badakhshan mines. Handcrafted with love & art.')}
+          </p>
+          
+          <div className="hero-btns">
+            <button className="btn-primary" onClick={() => scrollTo('products')}>
+              {t('مشاهده محصولات', 'Explore Collection')}
+            </button>
+            <button className="btn-outline" onClick={() => scrollTo('about')}>
+              {t('داستان ما', 'Our Story')}
+            </button>
+          </div>
+        </motion.div>
+
+        <div className="hero-scroll" onClick={() => scrollTo('collections')}>
+          <span>{t('اسکرول کنید', 'Scroll')}</span>
+          <div className="scroll-line"></div>
         </div>
-        <div className="stat-item">
-          <span className="stat-number">50+</span>
-          <span className="stat-label" data-fa="طراحی منحصربه‌فرد" data-en="Unique designs">طراحی منحصربه‌فرد</span>
+      </section>
+
+      {/* Features Bar */}
+      <div className="features-bar">
+        <div className="features-grid">
+          <div className="feature-item">
+            <span className="feature-icon">💎</span>
+            <div><strong>{t('گواهی اصالت', 'Authenticity')}</strong><small>{t('تضمین شده', 'Guaranteed')}</small></div>
+          </div>
+          <div className="feature-item">
+            <span className="feature-icon">✈️</span>
+            <div><strong>{t('ارسال جهانی', 'Worldwide')}</strong><small>{t('رایگان + بیمه', 'Free + Insured')}</small></div>
+          </div>
+          <div className="feature-item">
+            <span className="feature-icon">🎁</span>
+            <div><strong>{t('بسته‌بندی لوکس', 'Luxury Gift')}</strong><small>{t('آماده هدیه', 'Ready to Gift')}</small></div>
+          </div>
+          <div className="feature-item">
+            <span className="feature-icon">🔄</span>
+            <div><strong>{t('گارانتی ۳۰ روزه', '30-Day')}</strong><small>{t('برگشت وجه', 'Money Back')}</small></div>
+          </div>
         </div>
       </div>
-    </div>
-  </div>
-</section>
 
-{/* <!-- Categories Section --> */}
-<section id="categories" className="categories-section">
-  <div className="reveal">
-    <div className="section-label" data-en="Collections" data-fa="مجموعه‌ها">مجموعه‌ها</div>
-    <h2 className="section-title" data-en="Explore Our World" data-fa="دنیای ما را کشف کنید">دنیای ما را کشف کنید</h2>
-  </div>
-  <div className="categories-grid reveal">
-    <div className="cat-card" onClick={() => filterProducts('women')}>
-      <div className="cat-card-bg"></div>
-      <div className="cat-icon-wrap">
-        <svg className="cat-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-          <defs><radialGradient id="cg1" cx="35%" cy="35%" r="65%"><stop offset="0%" stopColor="#4A7EC5"/><stop offset="100%" stopColor="#0D2044"/></radialGradient></defs>
-          {/* <!-- Necklace --> */}
-          <circle cx="50" cy="40" r="22" fill="none" stroke="#C8972E" strokeWidth="1.5"/>
-          <circle cx="50" cy="62" r="14" fill="url(#cg1)" stroke="#2A5298" strokeWidth="1"/>
-          <circle cx="50" cy="62" r="10" fill="#1A3A6B"/>
-          <circle cx="45" cy="57" r="2" fill="#6B9BD2" opacity="0.6"/>
-          <path d="M35,40 Q50,30 65,40" stroke="#E8B84B" strokeWidth="1" fill="none" opacity="0.6"/>
-        </svg>
-      </div>
-      <div className="cat-content">
-        <div className="cat-name-en" data-en="Women's Collection" data-fa="مجموعه زنانه">مجموعه زنانه</div>
-        <div className="cat-name-fa" data-en="Rings · Necklaces · Earrings · Bracelets" data-fa="انگشتر · گردنبند · گوشواره · دستبند">انگشتر · گردنبند · گوشواره · دستبند</div>
-        <div className="cat-count" data-en="32 pieces" data-fa="۳۲ قطعه">۳۲ قطعه</div>
-      </div>
-      <div className="cat-arrow">→</div>
-    </div>
-    <div className="cat-card" onClick={() => filterProducts('men')}>
-      <div className="cat-card-bg"></div>
-      <div className="cat-icon-wrap">
-        <svg className="cat-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-          <defs><radialGradient id="cg2" cx="35%" cy="35%" r="65%"><stop offset="0%" stopColor="#3D6FC4"/><stop offset="100%" stopColor="#0A1628"/></radialGradient></defs>
-          {/* <!-- Ring --> */}
-          <circle cx="50" cy="50" r="28" fill="none" stroke="#C8972E" strokeWidth="2"/>
-          <circle cx="50" cy="50" r="18" fill="url(#cg2)" stroke="#2A5298" strokeWidth="1.5"/>
-          <polygon points="50,30 58,44 74,44 62,54 66,70 50,60 34,70 38,54 26,44 42,44" fill="#1A3A6B" stroke="#C8972E" strokeWidth="0.8" opacity="0.8"/>
-        </svg>
-      </div>
-      <div className="cat-content">
-        <div className="cat-name-en" data-en="Men's Collection" data-fa="مجموعه مردانه">مجموعه مردانه</div>
-        <div className="cat-name-fa" data-en="Rings · Tasbih · Cufflinks" data-fa="انگشتر · تسبیح · اکسسوری">انگشتر · تسبیح · اکسسوری</div>
-        <div className="cat-count" data-en="18 pieces" data-fa="۱۸ قطعه">۱۸ قطعه</div>
-      </div>
-      <div className="cat-arrow">→</div>
-    </div>
-    <div className="cat-card" onClick={() => filterProducts('sets')}>
-      <div className="cat-card-bg"></div>
-      <div className="cat-icon-wrap">
-        <svg className="cat-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-          <defs><radialGradient id="cg3" cx="40%" cy="40%" r="60%"><stop offset="0%" stopColor="#4A7EC5"/><stop offset="100%" stopColor="#060E1F"/></radialGradient></defs>
-          <polygon points="50,15 62,38 88,38 68,54 76,78 50,62 24,78 32,54 12,38 38,38" fill="url(#cg3)" stroke="#C8972E" strokeWidth="1"/>
-          <polygon points="50,25 59,43 79,43 64,54 70,72 50,60 30,72 36,54 21,43 41,43" fill="none" stroke="#E8B84B" strokeWidth="0.5" opacity="0.5"/>
-        </svg>
-      </div>
-      <div className="cat-content">
-        <div className="cat-name-en" data-en="Jewelry Sets" data-fa="ست زیورآلات">ست زیورآلات</div>
-        <div className="cat-name-fa" data-en="Complete matching collections" data-fa="مجموعه‌های ست کامل">مجموعه‌های ست کامل</div>
-        <div className="cat-count" data-en="12 sets" data-fa="۱۲ ست">۱۲ ست</div>
-      </div>
-      <div className="cat-arrow">→</div>
-    </div>
-    <div className="cat-card" onClick={() => filterProducts('tasbih')}>
-      <div className="cat-card-bg"></div>
-      <div className="cat-icon-wrap">
-        <svg className="cat-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-          <defs><radialGradient id="cg4" cx="30%" cy="30%" r="70%"><stop offset="0%" stopColor="#5A8ED4"/><stop offset="100%" stopColor="#0D2044"/></radialGradient></defs>
-          <circle cx="50" cy="25" r="10" fill="url(#cg4)" stroke="#C8972E" strokeWidth="1"/>
-          <circle cx="75" cy="50" r="8" fill="url(#cg4)" stroke="#C8972E" strokeWidth="1"/>
-          <circle cx="60" cy="75" r="8" fill="url(#cg4)" stroke="#C8972E" strokeWidth="1"/>
-          <circle cx="35" cy="72" r="8" fill="url(#cg4)" stroke="#C8972E" strokeWidth="1"/>
-          <circle cx="22" cy="48" r="8" fill="url(#cg4)" stroke="#C8972E" strokeWidth="1"/>
-          <path d="M50,35 Q65,40 73,50 Q80,63 62,73 Q48,80 38,72 Q25,65 24,52 Q22,38 40,28" stroke="#C8972E" strokeWidth="1" fill="none" opacity="0.5"/>
-        </svg>
-      </div>
-      <div className="cat-content">
-        <div className="cat-name-en" data-en="Tasbih & Beads" data-fa="تسبیح و مهره">تسبیح و مهره</div>
-        <div className="cat-name-fa" data-en="Prayer beads & decorative" data-fa="تسبیح نماز و تزئینی">تسبیح نماز و تزئینی</div>
-        <div className="cat-count" data-en="15 designs" data-fa="۱۵ طراحی">۱۵ طراحی</div>
-      </div>
-      <div className="cat-arrow">→</div>
-    </div>
-  </div>
-</section>
+      {/* Collections */}
+      <section id="collections" className="collections-section">
+        <div className="section-header">
+          <span className="section-label">{t('مجموعه‌های ما', 'Our Collections')}</span>
+          <h2>{t('کشف دنیای لاجورد', 'Discover the World of Lapis')}</h2>
+        </div>
 
-{/* <!-- Products Section --> */}
-<section id="products">
-  <div className="products-header reveal">
-    <div>
-      <div className="section-label" data-en="Shop" data-fa="فروشگاه">فروشگاه</div>
-      <h2 className="section-title" data-en="Featured Pieces" data-fa="محصولات ویژه">محصولات ویژه</h2>
-    </div>
-    <div className="filter-tabs">
-      <button className={`filter-tab${activeFilter === 'all' ? ' active' : ''}`} onClick={() => filterProducts('all')} data-en="All" data-fa="همه">همه</button>
-      <button className={`filter-tab${activeFilter === 'women' ? ' active' : ''}`} onClick={() => filterProducts('women')} data-en="Women" data-fa="زنانه">زنانه</button>
-      <button className={`filter-tab${activeFilter === 'men' ? ' active' : ''}`} onClick={() => filterProducts('men')} data-en="Men" data-fa="مردانه">مردانه</button>
-      <button className={`filter-tab${activeFilter === 'sets' ? ' active' : ''}`} onClick={() => filterProducts('sets')} data-en="Sets" data-fa="ست">ست</button>
-      <button className={`filter-tab${activeFilter === 'tasbih' ? ' active' : ''}`} onClick={() => filterProducts('tasbih')} data-en="Tasbih" data-fa="تسبیح">تسبیح</button>
-    </div>
-  </div>
-  <div className="products-grid reveal" id="productsGrid">
-    {productsLoading ? (
-      <p style={{gridColumn:'1/-1', textAlign:'center', color:'var(--text-muted)', fontFamily:'Vazirmatn', padding:'40px'}}>{t('در حال بارگذاری...', 'Loading...')}</p>
-    ) : filteredProducts.length === 0 ? (
-      <p style={{gridColumn:'1/-1', textAlign:'center', color:'var(--text-muted)', fontFamily:'Vazirmatn', padding:'40px'}}>{t('محصولی یافت نشد.', 'No products found.')}</p>
-    ) : (
-      filteredProducts.map(p => (
-        <div className="product-card" key={p.id}>
-          <div className="product-img">
-            <svg className="product-gem" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-              <defs><radialGradient id={`pg${p.id}`} cx="35%" cy="35%" r="65%"><stop offset="0%" stopColor="#4A7EC5"/><stop offset="100%" stopColor="#0D2044"/></radialGradient></defs>
-              <polygon points="50,15 65,35 85,35 70,50 78,72 50,58 22,72 30,50 15,35 35,35" fill={`url(#pg${p.id})`} stroke="#C8972E" strokeWidth="1"/>
-              <circle cx="42" cy="42" r="3" fill="#E8B84B" opacity="0.8"/>
-              <circle cx="58" cy="48" r="2" fill="#C8972E" opacity="0.6"/>
-            </svg>
-            {p.badgeFa && <div className="product-badge">{lang === 'en' ? p.badgeEn : p.badgeFa}</div>}
-            <div className="product-overlay">
-              <button className="overlay-btn" onClick={() => openModal(p)} title={t('نمایش سریع', 'Quick View')}>👁</button>
-              <button className="overlay-btn" onClick={() => addToCart(p)} title={t('افزودن به سبد', 'Add to Cart')}>🛒</button>
-              <button className={`overlay-btn wishlist-btn${wishlist.has(p.id) ? ' active' : ''}`} onClick={() => toggleWishlist(p.id)} title={t('علاقه‌مندی', 'Wishlist')}>♥</button>
+        <div className="collections-grid">
+          {gems.map((gem, i) => (
+            <motion.div 
+              key={gem.id}
+              className="collection-card"
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ delay: i * 0.1 }}
+              viewport={{ once: true }}
+            >
+              <div className="collection-gem" style={{ background: `radial-gradient(circle at 30% 30%, ${gem.color}40, ${gem.color})` }}>
+                <span className="gem-icon">{gem.icon}</span>
+              </div>
+              <h3>{lang === 'fa' ? gem.nameFa : gem.name}</h3>
+              <p>{t(`${gem.name} های لوکس و اصیل از بدخشان`, `Luxury ${gem.name} from Badakhshan`)}</p>
+              <button className="collection-btn" onClick={() => { setActiveFilter(gem.id); scrollTo('products') }}>
+                {t('مشاهده', 'View')}
+              </button>
+            </motion.div>
+          ))}
+        </div>
+      </section>
+
+      {/* Products */}
+      <section id="products" className="products-section">
+        <div className="section-header">
+          <span className="section-label">{t('محصولات ویژه', 'Featured Products')}</span>
+          <h2>{t('آخرین آثار هنری', 'Latest Masterpieces')}</h2>
+        </div>
+
+        <div className="filter-bar">
+          <button className={activeFilter === 'all' ? 'active' : ''} onClick={() => setActiveFilter('all')}>
+            {t('همه', 'All')}
+          </button>
+          <button className={activeFilter === 'women' ? 'active' : ''} onClick={() => setActiveFilter('women')}>
+            {t('زنانه', 'Women')}
+          </button>
+          <button className={activeFilter === 'men' ? 'active' : ''} onClick={() => setActiveFilter('men')}>
+            {t('مردانه', 'Men')}
+          </button>
+          <button className={activeFilter === 'tasbih' ? 'active' : ''} onClick={() => setActiveFilter('tasbih')}>
+            {t('تسبیح', 'Tasbih')}
+          </button>
+          <button className={activeFilter === 'sets' ? 'active' : ''} onClick={() => setActiveFilter('sets')}>
+            {t('ست‌ها', 'Sets')}
+          </button>
+        </div>
+
+        <div className="products-grid">
+          {productsLoading ? (
+            <div className="products-loading">Loading...</div>
+          ) : (
+            filteredProducts.map((product, i) => (
+            <motion.div 
+              key={product.id}
+              className="product-card"
+              initial={{ opacity: 0, scale: 0.9 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              transition={{ delay: i * 0.05 }}
+              viewport={{ once: true }}
+            >
+              <div className="product-image">
+                <div className="product-gem">
+                  <div className="gem-shape"></div>
+                </div>
+                {product.badgeFa && <span className="product-badge">{lang === 'fa' ? product.badgeFa : product.badgeEn}</span>}
+                <div className="product-actions">
+                  <button onClick={() => { setModalProduct(product); setModalOpen(true) }}>👁</button>
+                  <button onClick={() => addToCart(product)}>🛒</button>
+                </div>
+              </div>
+              <div className="product-info">
+                <h4>{lang === 'fa' ? product.nameFa : product.nameEn}</h4>
+                <p>{lang === 'fa' ? product.descFa : product.descEn}</p>
+                <div className="product-price">
+                  <span className="price">${product.price}</span>
+                  {product.oldPrice && <span className="old-price">${product.oldPrice}</span>}
+                </div>
+                <div className="product-rating">{'★'.repeat(product.rating)}{'☆'.repeat(5 - product.rating)}</div>
+              </div>
+            </motion.div>
+            ))
+          )}
+        </div>
+      </section>
+
+      {/* About */}
+      <section id="about" className="about-section">
+        <div className="about-grid">
+          <div className="about-visual">
+            <div className="about-image">
+              <div className="about-gem-large"></div>
             </div>
           </div>
-          <div className="product-info">
-            <div className="product-name-en">{lang === 'en' ? p.nameEn : p.nameFa}</div>
-            <div className="product-name-fa">{lang === 'en' ? p.descEn : p.descFa}</div>
-            <div className="product-price-row">
-              <div className="product-price">{p.oldPrice ? <span className="old">${p.oldPrice}</span> : null}${p.price}</div>
-              <div className="product-stars">{'★'.repeat(p.rating)}{'☆'.repeat(5 - p.rating)}</div>
+          <div className="about-content">
+            <span className="section-label">{t('میراث ما', 'Our Heritage')}</span>
+            <h2>{t('هنر ۶۰۰۰ ساله', '6000 Years of Art')}</h2>
+            <p>
+              {t('لاجورد بدخشان از معادن کهن سار-ای-سنگ در ارتفاع ۵۰۰۰ متری کوه‌های پامیر استخراج می‌شود. هر قطعه یک的故事 داستان است.', 
+                'Badakhshan lapis is extracted from ancient Sar-e-Sang mines at 5,000m altitude in the Pamir mountains. Each piece tells a story.')}
+            </p>
+            <p>
+              {t('هنرمندان ما با دستان هنرمند خود، هر سنگ را به یک اثر هنری لوکس تبدیل می‌کنند.', 
+                'Our artisans transform each stone into a luxury artwork with their skilled hands.')}
+            </p>
+            <div className="about-stats">
+              <div className="stat"><strong>6000+</strong><span>{t('سال تاریخ', 'Years')}</span></div>
+              <div className="stat"><strong>100%</strong><span>{t('اصیل', 'Authentic')}</span></div>
+              <div className="stat"><strong>500+</strong><span>{t('مشتری', 'Customers')}</span></div>
+              <div className="stat"><strong>50+</strong><span>{t('طراحی', 'Designs')}</span></div>
             </div>
           </div>
         </div>
-      ))
-    )}
-  </div>
-</section>
+      </section>
 
-{/* <!-- Process Section --> */}
-<section id="process" className="process-section">
-  <div className="reveal" style={{textAlign: 'center'}}>
-    <div className="section-label" style={{justifyContent: 'center'}} data-en="The Art" data-fa="هنر ساخت">هنر ساخت</div>
-    <h2 className="section-title" data-en="From Mine to Masterpiece" data-fa="از معدن تا شاهکار">از معدن تا شاهکار</h2>
-  </div>
-  <div className="process-steps reveal">
-    <div className="process-step">
-      <div className="step-num">۱</div>
-      <h3 className="step-title" data-en="Mining" data-fa="استخراج">استخراج</h3>
-      <p className="step-desc fa" data-en="Raw lapis lazuli hand-extracted from the ancient Sar-e-Sang mines of Badakhshan at 5,000m altitude." data-fa="لاجورد خام با دست از معادن کهن سار-ای-سنگ بدخشان در ارتفاع ۵۰۰۰ متری استخراج می‌شود.">لاجورد خام با دست از معادن کهن سار-ای-سنگ بدخشان در ارتفاع ۵۰۰۰ متری استخراج می‌شود.</p>
-    </div>
-    <div className="process-step">
-      <div className="step-num">۲</div>
-      <h3 className="step-title" data-en="Selection" data-fa="انتخاب">انتخاب</h3>
-      <p className="step-desc fa" data-en="Expert gemologists hand-select only Grade A stones with the deepest royal blue color and golden pyrite veins." data-fa="کارشناسان سنگ‌شناس تنها سنگ‌های درجه A با عمیق‌ترین رنگ آبی سلطنتی و رگه‌های طلایی پیریت را انتخاب می‌کنند.">کارشناسان سنگ‌شناس تنها سنگ‌های درجه A را انتخاب می‌کنند.</p>
-    </div>
-    <div className="process-step">
-      <div className="step-num">۳</div>
-      <h3 className="step-title" data-en="Crafting" data-fa="ساخت">ساخت</h3>
-      <p className="step-desc fa" data-en="Master artisans shape, polish, and set each stone by hand using centuries-old techniques passed down through generations." data-fa="استادکاران هر سنگ را به دست شکل می‌دهند، صیقل می‌زنند و با تکنیک‌های کهن نسل‌به‌نسل کار می‌کنند.">استادکاران هر سنگ را به دست شکل می‌دهند و با تکنیک‌های کهن کار می‌کنند.</p>
-    </div>
-    <div className="process-step">
-      <div className="step-num">۴</div>
-      <h3 className="step-title" data-en="Certified" data-fa="گواهی">گواهی</h3>
-      <p className="step-desc fa" data-en="Every piece comes with a certificate of authenticity, detailing the stone's origin, grade, and unique characteristics." data-fa="هر قطعه با گواهی اصالت ارائه می‌شود که مبدأ، درجه و ویژگی‌های منحصر‌به‌فرد سنگ را مشخص می‌کند.">هر قطعه با گواهی اصالت کامل ارائه می‌شود.</p>
-    </div>
-  </div>
-</section>
-
-{/* <!-- Testimonials --> */}
-<section id="testimonials">
-  <div className="reveal" style={{textAlign: 'center'}}>
-    <div className="section-label" style={{justifyContent: 'center'}} data-en="Reviews" data-fa="نظرات مشتریان">نظرات مشتریان</div>
-    <h2 className="section-title" data-en="Voices of Our Patrons" data-fa="صدای مشتریان ما">صدای مشتریان ما</h2>
-  </div>
-  <div className="testimonials-grid reveal">
-    <div className="testi-card">
-      <div className="testi-quote">"</div>
-      <div className="testi-stars">★★★★★</div>
-      <p className="testi-text fa" data-en="The lapis ring I ordered is absolutely breathtaking. The depth of color and the quality of craftsmanship far exceeded my expectations. This is true heritage jewelry." data-fa="انگشتر لاجوردی که سفارش دادم واقعاً خیره‌کننده است. عمق رنگ و کیفیت ساخت بسیار فراتر از انتظارم بود. این یک زیورآلات میراثی واقعی است.">انگشتر لاجوردی که سفارش دادم واقعاً خیره‌کننده است. عمق رنگ و کیفیت ساخت بسیار فراتر از انتظارم بود.</p>
-      <div className="testi-author">
-        <div className="testi-avatar">SC</div>
-        <div>
-          <div className="testi-name">Sarah Chen</div>
-          <div className="testi-loc">Dubai, UAE</div>
+      {/* Testimonials */}
+      <section className="testimonials-section">
+        <div className="section-header">
+          <span className="section-label">{t('نظرات مشتریان', 'Testimonials')}</span>
+          <h2>{t('آنچه مشتریان می‌گویند', 'What Our Customers Say')}</h2>
         </div>
-      </div>
-    </div>
-    <div className="testi-card">
-      <div className="testi-quote">"</div>
-      <div className="testi-stars">★★★★★</div>
-      <p className="testi-text fa" data-en="I purchased a tasbih set as a gift for my father. He was moved to tears by the authenticity and beauty. Knowing it came from the historic mines of Badakhshan makes it priceless." data-fa="ست تسبیح را به عنوان هدیه برای پدرم خریدم. او از اصالت و زیبایی آن به اشک افتاد. دانستن اینکه از معادن تاریخی بدخشان آمده، آن را بی‌قیمت می‌کند.">ست تسبیح را به عنوان هدیه برای پدرم خریدم. از اصالت و زیبایی آن به اشک افتاد.</p>
-      <div className="testi-author">
-        <div className="testi-avatar">AR</div>
-        <div>
-          <div className="testi-name">Ahmad Rashidi</div>
-          <div className="testi-loc">Tehran, Iran</div>
-        </div>
-      </div>
-    </div>
-    <div className="testi-card">
-      <div className="testi-quote">"</div>
-      <div className="testi-stars">★★★★★</div>
-      <p className="testi-text fa" data-en="The packaging alone felt like unwrapping a treasure. The necklace set is stunning — I've received countless compliments. Truly a luxury brand worth every penny." data-fa="بسته‌بندی به تنهایی مثل باز کردن یک گنج بود. ست گردنبند خیره‌کننده است — تعریف‌های بی‌شماری دریافت کرده‌ام. یک برند لوکس واقعی که ارزش هر قیمتی را دارد.">بسته‌بندی مثل باز کردن یک گنج بود. ست گردنبند خیره‌کننده است.</p>
-      <div className="testi-author">
-        <div className="testi-avatar">LM</div>
-        <div>
-          <div className="testi-name">Layla Mansouri</div>
-          <div className="testi-loc">London, UK</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-{/* <!-- Newsletter --> */}
-<section className="newsletter-section" id="contact">
-  <div className="reveal">
-    <div className="section-label" style={{justifyContent: 'center'}} data-en="Stay Connected" data-fa="در ارتباط باشید">در ارتباط باشید</div>
-    <h2 className="section-title" data-en="Join the Inner Circle" data-fa="به دایره ما بپیوندید">به دایره ما بپیوندید</h2>
-    <p style={{fontFamily:'Vazirmatn',sansSerif: 'sans-serif', fontSize:'14px', color:'var(--text-muted)', maxWidth:'500px', margin:'0 auto', lineHeight:2, position:'relative',zIndex:1}} data-en="Subscribe to receive exclusive previews, early access to new collections, and stories from the heart of Badakhshan." data-fa="برای دریافت پیش‌نمایش اختصاصی، دسترسی زودهنگام به مجموعه‌های جدید و داستان‌هایی از دل بدخشان مشترک شوید.">برای دریافت پیش‌نمایش اختصاصی، دسترسی زودهنگام به مجموعه‌های جدید و داستان‌هایی از دل بدخشان مشترک شوید.</p>
-    <div className="newsletter-form">
-      <input className="newsletter-input" type="email" placeholder={t('ایمیل شما...', 'Your email...')} id="nlEmail" />
-      <button className="newsletter-btn" onClick={subscribeNL} data-en="Subscribe" data-fa="عضویت">عضویت</button>
-    </div>
-    <p id="nlMsg" style={{fontFamily:'Cinzel',serif: 'serif', fontSize:'11px', color:'var(--gold)', letterSpacing:'2px', marginTop:'15px', height:'20px', position:'relative',zIndex:1}}>{nlMsg}</p>
-  </div>
-</section>
-
-{/* <!-- Footer --> */}
-<footer>
-  <div className="footer-top">
-    <div className="footer-brand">
-      <div className="logo-en">Badakhshan Lajaward</div>
-      <div className="logo-fa">لاجورد بدخشان</div>
-      <p className="fa" data-en="Bringing the ancient heritage of Badakhshan's lapis lazuli to the world through artisan-crafted luxury jewelry." data-fa="آوردن میراث کهن لاجورد بدخشان به جهان از طریق زیورآلات لوکس دست‌ساز.">آوردن میراث کهن لاجورد بدخشان به جهان از طریق زیورآلات لوکس دست‌ساز.</p>
-      <div className="footer-social">
-        <a className="social-link" title="Instagram">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
-        </a>
-        <a className="social-link" title="WhatsApp">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
-        </a>
-        <a className="social-link" title="Telegram">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M22 2L11 13"/><path d="M22 2L15 22l-4-9-9-4 20-7z"/></svg>
-        </a>
-        <a className="social-link" title="Facebook">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
-        </a>
-      </div>
-    </div>
-    <div className="footer-col">
-      <h4 data-en="Shop" data-fa="فروشگاه">فروشگاه</h4>
-      <ul>
-        <li><a href="#" className="fa" data-en="Women's Jewelry" data-fa="زیورآلات زنانه">زیورآلات زنانه</a></li>
-        <li><a href="#" className="fa" data-en="Men's Jewelry" data-fa="زیورآلات مردانه">زیورآلات مردانه</a></li>
-        <li><a href="#" className="fa" data-en="Jewelry Sets" data-fa="ست زیورآلات">ست زیورآلات</a></li>
-        <li><a href="#" className="fa" data-en="Tasbih" data-fa="تسبیح">تسبیح</a></li>
-        <li><a href="#" className="fa" data-en="New Arrivals" data-fa="محصولات جدید">محصولات جدید</a></li>
-        <li><a href="#" className="fa" data-en="Sale" data-fa="تخفیف">تخفیف</a></li>
-      </ul>
-    </div>
-    <div className="footer-col">
-      <h4 data-en="Info" data-fa="اطلاعات">اطلاعات</h4>
-      <ul>
-        <li><a href="#" className="fa" data-en="About Us" data-fa="درباره ما">درباره ما</a></li>
-        <li><a href="#" className="fa" data-en="Our Story" data-fa="داستان ما">داستان ما</a></li>
-        <li><a href="#" className="fa" data-en="Authenticity" data-fa="اصالت">اصالت</a></li>
-        <li><a href="#" className="fa" data-en="FAQ" data-fa="سوالات متداول">سوالات متداول</a></li>
-        <li><a href="#" className="fa" data-en="Terms & Conditions" data-fa="قوانین و شرایط">قوانین و شرایط</a></li>
-        <li><a href="#" className="fa" data-en="Privacy Policy" data-fa="حریم خصوصی">حریم خصوصی</a></li>
-      </ul>
-    </div>
-    <div className="footer-col">
-      <h4 data-en="Support" data-fa="پشتیبانی">پشتیبانی</h4>
-      <ul>
-        <li><a href="#" className="fa" data-en="Contact Us" data-fa="تماس با ما">تماس با ما</a></li>
-        <li><a href="#" className="fa" data-en="Track Order" data-fa="پیگیری سفارش">پیگیری سفارش</a></li>
-        <li><a href="#" className="fa" data-en="Returns Policy" data-fa="سیاست برگشت">سیاست برگشت</a></li>
-        <li><a href="#" className="fa" data-en="Shipping Info" data-fa="اطلاعات ارسال">اطلاعات ارسال</a></li>
-        <li><a href="#" className="fa" data-en="Care Guide" data-fa="راهنمای مراقبت">راهنمای مراقبت</a></li>
-      </ul>
-      <div style={{marginTop:'25px', padding:'15px', border:'1px solid var(--border)'}}>
-        <p style={{fontSize:'11px', color:'var(--text-muted)', fontFamily:'Cinzel',serif: 'serif', letterSpacing:'1px', marginBottom:'8px'}} data-en="WHATSAPP" data-fa="واتساپ">واتساپ</p>
-        <p style={{fontSize:'14px', color:'var(--gold)', fontFamily:'Cinzel',serif: 'serif'}}>+93 7XX XXX XXXX</p>
-      </div>
-    </div>
-  </div>
-  <div className="footer-bottom">
-    <p className="footer-copy" data-en="© 2025 Badakhshan Lajaward. All rights reserved." data-fa="© ۱۴۰۴ لاجورد بدخشان. تمام حقوق محفوظ است.">© ۱۴۰۴ لاجورد بدخشان. تمام حقوق محفوظ است.</p>
-    <div className="footer-made">
-      <span data-en="Made with" data-fa="ساخته‌شده با">ساخته‌شده با</span>
-      <span style={{color:'var(--gold)'}}>♥</span>
-      <span data-en="for Badakhshan" data-fa="برای بدخشان">برای بدخشان</span>
-    </div>
-  </div>
-</footer>
-
-{/* <!-- Cart Sidebar --> */}
-<div className={`cart-overlay${cartOpen ? ' open' : ''}`} id="cartOverlay" onClick={closeCart}></div>
-<div className={`cart-sidebar${cartOpen ? ' open' : ''}`} id="cartSidebar">
-  <div className="cart-header">
-    <h3 data-en="Shopping Cart" data-fa="سبد خرید">سبد خرید</h3>
-    <button className="cart-close" onClick={closeCart}>✕</button>
-  </div>
-  <div className="cart-items" id="cartItems">
-    {cart.length === 0 ? (
-      <div className="cart-empty">
-        <div className="cart-empty-icon">
-          <svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
-        </div>
-        <p data-en="Your cart is empty" data-fa="سبد خرید شما خالی است">سبد خرید شما خالی است</p>
-      </div>
-    ) : (
-      cart.map(item => (
-        <div className="cart-item" key={item.id}>
-          <div className="cart-item-img">
-            <svg width="40" height="40" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-              <defs><radialGradient id={`cg${item.id}`} cx="35%" cy="35%" r="65%"><stop offset="0%" stopColor="#4A7EC5"/><stop offset="100%" stopColor="#0D2044"/></radialGradient></defs>
-              <polygon points="50,15 65,35 85,35 70,50 78,72 50,58 22,72 30,50 15,35 35,35" fill={`url(#cg${item.id})`} stroke="#C8972E" strokeWidth="1"/>
-            </svg>
+        <div className="testimonials-grid">
+          <div className="testimonial-card">
+            <div className="testimonial-stars">★★★★★</div>
+            <p>"{t('انگشتر لاجوردی که سفارش دادم واقعاً خیره‌کننده بود. کیفیت ساخت عالی و رنگ عمیق سنگ.', 
+              'The lapis ring I ordered was absolutely stunning. Excellent craftsmanship and deep stone color.')}"</p>
+            <div className="testimonial-author">
+              <div className="author-avatar">SC</div>
+              <div><strong>Sarah Chen</strong><span>Dubai, UAE</span></div>
+            </div>
           </div>
-          <div className="cart-item-info">
-            <div className="cart-item-name">{lang === 'en' ? item.nameEn : item.nameFa}</div>
-            <div className="cart-item-sub">{t('تعداد', 'Qty')}: {item.qty}</div>
-            <div className="cart-item-price">${item.price * item.qty}</div>
+          <div className="testimonial-card">
+            <div className="testimonial-stars">★★★★★</div>
+            <p>"{t('تسبیح را به عنوان هدیه برای پدرم خریدم. بسیار زیبا و اصیل.', 
+              'Bought tasbih as a gift for my father. Very beautiful and authentic.')}"</p>
+            <div className="testimonial-author">
+              <div className="author-avatar">AR</div>
+              <div><strong>Ahmad R.</strong><span>Tehran, Iran</span></div>
+            </div>
           </div>
-          <div style={{display:'flex', gap:'8px', alignItems:'center'}}>
-            <button onClick={() => updateQty(item.id, -1)} style={{background:'none', border:'1px solid var(--border)', color:'var(--ivory)', width:'28px', height:'28px', cursor:'pointer'}}>-</button>
-            <span style={{color:'var(--ivory)', fontSize:'13px', minWidth:'20px', textAlign:'center'}}>{item.qty}</span>
-            <button onClick={() => updateQty(item.id, 1)} style={{background:'none', border:'1px solid var(--border)', color:'var(--ivory)', width:'28px', height:'28px', cursor:'pointer'}}>+</button>
-            <button className="cart-item-remove" onClick={() => removeFromCart(item.id)}>🗑</button>
+          <div className="testimonial-card">
+            <div className="testimonial-stars">★★★★★</div>
+            <p>"{t('گردنبند بسیار لوکس. بسته‌بندی عالی و با کیفیت.', 
+              'Very luxury necklace. Excellent packaging and quality.')}"</p>
+            <div className="testimonial-author">
+              <div className="author-avatar">LM</div>
+              <div><strong>Layla M.</strong><span>London, UK</span></div>
+            </div>
           </div>
         </div>
-      ))
-    )}
-  </div>
-  <div className="cart-footer">
-    <div className="cart-total">
-      <span data-en="TOTAL" data-fa="مجموع">مجموع</span>
-      <span className="cart-total-price" id="cartTotal">${cartTotal}</span>
-    </div>
-    <button className="checkout-btn" data-en="PROCEED TO CHECKOUT" data-fa="ادامه خرید">ادامه خرید</button>
-    <button className="btn-outline" style={{width:'100%', textAlign:'center'}} onClick={closeCart} data-en="Continue Shopping" data-fa="ادامه خرید">ادامه خرید</button>
-  </div>
-</div>
+      </section>
 
-{/* <!-- Quick View Modal --> */}
-<div className={`modal-overlay${modalOpen ? ' open' : ''}`} id="modalOverlay" onClick={closeModal}>
-  <div className="modal-box" id="modalBox" onClick={e => e.stopPropagation()}>
-    {modalProduct && (
-      <>
-        <button className="modal-close" onClick={closeModal}>✕</button>
-        <div className="modal-img" id="modalImg">
-          <svg width="200" height="200" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-            <defs><radialGradient id="mg" cx="35%" cy="35%" r="65%"><stop offset="0%" stopColor="#4A7EC5"/><stop offset="100%" stopColor="#0D2044"/></radialGradient></defs>
-            <polygon points="50,15 65,35 85,35 70,50 78,72 50,58 22,72 30,50 15,35 35,35" fill="url(#mg)" stroke="#C8972E" strokeWidth="1"/>
-            <circle cx="42" cy="42" r="3" fill="#E8B84B" opacity="0.8"/>
-            <circle cx="58" cy="48" r="2" fill="#C8972E" opacity="0.6"/>
-          </svg>
+      {/* Contact/Newsletter */}
+      <section id="contact" className="newsletter-section">
+        <div className="newsletter-content">
+          <h2>{t('به خانواده لاجورد بپیوندید', 'Join the Lajaward Family')}</h2>
+          <p>{t('برای news‌های اختصاصی و تخفیفات ویژه مشترک شوید.', 
+            'Subscribe for exclusive news and special discounts.')}</p>
+          <form className="newsletter-form" onSubmit={e => e.preventDefault()}>
+            <input type="email" placeholder={t('ایمیل شما...', 'Your email...')} />
+            <button type="submit">{t('عضویت', 'Subscribe')}</button>
+          </form>
         </div>
-        <div className="modal-info" id="modalInfo">
-          <div className="modal-cat">{t('زیورآلات لاجورد', 'Lapis Jewelry')}</div>
-          <div className="modal-title">{lang === 'en' ? modalProduct.nameEn : modalProduct.nameFa}</div>
-          <div className="modal-title-fa">{lang === 'en' ? modalProduct.descEn : modalProduct.descFa}</div>
-          <div className="modal-price">${modalProduct.price}{modalProduct.oldPrice ? <span style={{fontSize:'16px', color:'var(--text-muted)', textDecoration:'line-through', marginLeft:'12px'}}>${modalProduct.oldPrice}</span> : null}</div>
-          <div className="modal-desc fa">{t('هر قطعه با گواهی اصالت، جعبه مخمل و ارسال رایگان جهانی ارائه می‌شود.', 'Each piece comes with an authenticity certificate, velvet box, and free worldwide shipping.')}</div>
-          <div className="modal-attrs">
-            <div className="modal-attr"><span className="label">{t('سنگ', 'Stone')}</span><span className="val">{t('لاجورد درجه A', 'Grade A Lapis')}</span></div>
-            <div className="modal-attr"><span className="label">{t('مبدأ', 'Origin')}</span><span className="val">{t('بدخشان، افغانستان', 'Badakhshan, Afghanistan')}</span></div>
-            <div className="modal-attr"><span className="label">{t('گواهی', 'Certificate')}</span><span className="val">{t('دارد', 'Included')}</span></div>
+      </section>
+
+      {/* Footer */}
+      <footer className="footer">
+        <div className="footer-grid">
+          <div className="footer-brand">
+            <h3>LAJAWARD</h3>
+            <p>{t('لاجورد اصیل بدخشان. هنر دست‌ساز.', 'Authentic Badakhshan Lapis. Handcrafted Art.')}</p>
+            <div className="footer-social">
+              <a>📷</a><a>🐦</a><a>📘</a>
+            </div>
           </div>
-          <button className="modal-add" onClick={() => { addToCart(modalProduct); closeModal(); }}>{t('افزودن به سبد خرید', 'ADD TO CART')}</button>
+          <div className="footer-links">
+            <h4>{t('فروشگاه', 'Shop')}</h4>
+            <a>{t('زیورآلات زنانه', 'Women Jewelry')}</a>
+            <a>{t('زیورآلات مردانه', 'Men Jewelry')}</a>
+            <a>{t('تسبیح', 'Tasbih')}</a>
+            <a>{t('محصولات جدید', 'New Arrivals')}</a>
+          </div>
+          <div className="footer-links">
+            <h4>{t('اطلاعات', 'Info')}</h4>
+            <a>{t('درباره ما', 'About Us')}</a>
+            <a>{t('گواهی اصالت', 'Authenticity')}</a>
+            <a>{t('سوالات متداول', 'FAQ')}</a>
+            <a>{t('تماس با ما', 'Contact')}</a>
+          </div>
+          <div className="footer-links">
+            <h4>{t('پشتیبانی', 'Support')}</h4>
+            <a>{t('رهگیری سفارش', 'Track Order')}</a>
+            <a>{t('سیاست بازگشت', 'Return Policy')}</a>
+            <a>{t('شرایط و قوانین', 'Terms')}</a>
+            <a>{t('حریم خصوصی', 'Privacy')}</a>
+          </div>
         </div>
-      </>
-    )}
-  </div>
-</div>
-    </>
+        <div className="footer-bottom">
+          <p>© 2025 Lajaward. {t('تمام حقوق محفوظ است.', 'All rights reserved.')}</p>
+          <p>Made with 💙 {t('برای بدخشان', 'for Badakhshan')}</p>
+        </div>
+      </footer>
+
+      {/* Cart Sidebar */}
+      <AnimatePresence>
+        {cartOpen && (
+          <motion.div 
+            className="cart-sidebar"
+            initial={{ x: '100%' }}
+            animate={{ x: 0 }}
+            exit={{ x: '100%' }}
+            transition={{ type: 'spring', damping: 25 }}
+          >
+            <div className="cart-header">
+              <h3>{t('سبد خرید', 'Shopping Cart')}</h3>
+              <button onClick={() => setCartOpen(false)}>✕</button>
+            </div>
+            <div className="cart-items">
+              {cart.length === 0 ? (
+                <div className="cart-empty">
+                  <p>{t('سبد خالی است', 'Your cart is empty')}</p>
+                </div>
+              ) : (
+                cart.map(item => (
+                  <div key={item.id} className="cart-item">
+                    <div className="cart-item-image"><div className="mini-gem"></div></div>
+                    <div className="cart-item-info">
+                      <h4>{lang === 'fa' ? item.nameFa : item.nameEn}</h4>
+                      <span>${item.price} × {item.qty}</span>
+                    </div>
+                    <button onClick={() => removeFromCart(item.id)}>🗑</button>
+                  </div>
+                ))
+              )}
+            </div>
+            {cart.length > 0 && (
+              <div className="cart-footer">
+                <div className="cart-total">
+                  <span>{t('مجموع', 'Total')}</span>
+                  <span className="total-price">${cartTotal}</span>
+                </div>
+                <button className="checkout-btn" onClick={handleCheckout}>
+                  {t('ادامه خرید', 'Checkout')}
+                </button>
+              </div>
+            )}
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Modal */}
+      <AnimatePresence>
+        {modalOpen && modalProduct && (
+          <motion.div 
+            className="modal-overlay"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setModalOpen(false)}
+          >
+            <motion.div 
+              className="modal-content"
+              initial={{ scale: 0.8 }}
+              animate={{ scale: 1 }}
+              exit={{ scale: 0.8 }}
+              onClick={e => e.stopPropagation()}
+            >
+              <button className="modal-close" onClick={() => setModalOpen(false)}>✕</button>
+              <div className="modal-image">
+                <div className="modal-gem"></div>
+              </div>
+              <div className="modal-details">
+                <span className="modal-category">{t('زیورآلات لاجورد', 'Lapis Jewelry')}</span>
+                <h3>{lang === 'fa' ? modalProduct.nameFa : modalProduct.nameEn}</h3>
+                <p>{lang === 'fa' ? modalProduct.descFa : modalProduct.descEn}</p>
+                <div className="modal-price">
+                  <span className="current">${modalProduct.price}</span>
+                  {modalProduct.oldPrice && <span className="old">${modalProduct.oldPrice}</span>}
+                </div>
+                <div className="modal-rating">{'★'.repeat(modalProduct.rating)}{'☆'.repeat(5 - modalProduct.rating)}</div>
+                <button className="modal-add" onClick={() => { addToCart(modalProduct); setModalOpen(false) }}>
+                  {t('افزودن به سبد', 'Add to Cart')}
+                </button>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Auth Modal */}
+      {authModal.open && (
+        <Auth 
+          role={authModal.role} 
+          onClose={() => setAuthModal({ open: false, role: 'customer' })} 
+        />
+      )}
+
+      {/* Checkout Modal */}
+      <AnimatePresence>
+        {checkoutOpen && (
+          <Checkout 
+            cart={cart} 
+            cartTotal={cartTotal} 
+            onClose={() => setCheckoutOpen(false)} 
+            onComplete={handleCheckoutComplete} 
+          />
+        )}
+      </AnimatePresence>
+    </div>
   )
 }
 
